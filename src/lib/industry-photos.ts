@@ -4,12 +4,10 @@ import food from "@/assets/photo-food.jpg";
 import furniture from "@/assets/photo-furniture.jpg";
 import type { industries } from "@/lib/site-content";
 
-export const buildingMaterialsPhoto = "/images/building-materials-stone.webp";
-
 export const industryPhotos = {
   "Packaging Materials": packaging,
   Chemicals: chemicals,
-  "Building Materials": buildingMaterialsPhoto,
+  "Building Materials": "/images/egyptian-marble-slabs.webp",
   "Food & Beverages": food,
   Furniture: furniture,
 } satisfies Record<(typeof industries)[number], string>;
