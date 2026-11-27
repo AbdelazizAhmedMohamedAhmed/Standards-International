@@ -7,99 +7,86 @@ export const companyContact = {
   whatsappDisplay: "+20 111 101 4264",
 } as const;
 
-export const services = [
+export const divisionJourneys = [
   {
-    id: "trading",
-    title: "International Trading",
-    short: "Import and export of goods between Egypt and international markets.",
-    body: "We handle the commercial side of cross-border trade: product specification, offers, negotiation and order follow-up, so buyers and sellers can trade with clarity and confidence.",
+    id: "buyers",
+    audience: "International buyers",
+    stages: [
+      {
+        title: "Requirement submission",
+        body: "Share what you want to source, verify or manage. Include the specification, quantity and destination where known, or describe the existing supplier and support needed.",
+      },
+      {
+        title: "Requirement assessment",
+        body: "Agree on the sourcing brief, evaluation criteria and checks before research starts. For an existing supplier, agree where verification, representation or order support should begin.",
+      },
+      {
+        title: "Supplier discovery",
+        body: "Identify Egyptian manufacturers against the brief and prepare a shortlist of relevant options.",
+      },
+      {
+        title: "Supplier qualification",
+        body: "Assess available evidence on capacity, product fit and documentation. Report findings and list any checks that remain open.",
+      },
+      {
+        title: "Commercial proposal",
+        body: "Compare offers, samples, lead times and terms. Identify issues that need resolution before a decision.",
+      },
+      {
+        title: "Buyer approval",
+        body: "The buyer selects the supplier and approves the commercial terms and any checks required before order activity.",
+      },
+      {
+        title: "Order coordination",
+        body: "Follow the agreed production, documentation and shipment milestones. Escalate deviations to the buyer.",
+      },
+      {
+        title: "Ongoing support",
+        body: "Review supplier performance and agree on any continuing reporting, order management or local representation.",
+      },
+    ],
   },
   {
-    id: "sourcing",
-    title: "Global Product Sourcing",
-    short: "Finding the right products at the right specification and price.",
-    body: "We search for products that match your technical requirements, quality expectations and budget, and present comparable options you can evaluate.",
-  },
-  {
-    id: "suppliers",
-    title: "Supplier Discovery",
-    short: "Identifying capable manufacturers and suppliers.",
-    body: "We look for suppliers whose capacity, quality standards and commercial terms fit your needs, and gather the information you need to shortlist them.",
-  },
-  {
-    id: "matchmaking",
-    title: "Buyer–Supplier Matchmaking",
-    short: "Introducing the right buyers to the right suppliers.",
-    body: "We connect manufacturers and exporters with serious buyers, and buyers with qualified suppliers, focusing on fit rather than volume.",
-  },
-  {
-    id: "procurement",
-    title: "Procurement Coordination",
-    short: "Managing the steps between offer and delivery.",
-    body: "We coordinate quotations, samples, documentation and communication between parties to keep procurement organised and on schedule.",
-  },
-  {
-    id: "export",
-    title: "Export Market Development",
-    short: "Helping producers reach new international markets.",
-    body: "We help producers understand target markets, prepare their offer and approach potential buyers abroad.",
-  },
-  {
-    id: "logistics",
-    title: "Trade & Logistics Coordination",
-    short: "Aligning shipping, documents and timelines.",
-    body: "We work with logistics partners to coordinate shipping arrangements, trade documents and delivery timelines for each order.",
-  },
-] as const;
-
-export const steps = [
-  {
-    title: "Understand",
-    body: "We start by understanding your product, requirements, volumes and goals.",
-  },
-  { title: "Discover", body: "We search for suitable suppliers, buyers or markets." },
-  { title: "Evaluate", body: "We compare options on quality, capacity, terms and reliability." },
-  { title: "Connect", body: "We introduce the right parties and support negotiation." },
-  { title: "Coordinate", body: "We coordinate samples, documents, orders and logistics." },
-  { title: "Grow", body: "We build on each deal to develop long-term partnerships." },
-] as const;
-
-export const processDetails = [
-  {
-    focus: "Define the brief",
-    detail:
-      "Clarify the product specification, quantity, intended use, destination and preferred timing. Identify packaging needs and any required supporting documents.",
-    outcome: "A clear set of requirements to guide the search.",
-  },
-  {
-    focus: "Build a shortlist",
-    detail:
-      "Look for potential suppliers or buyers that fit the brief. Gather product information, capacity details and initial commercial terms for comparison.",
-    outcome: "Relevant options, with questions that need clarification.",
-  },
-  {
-    focus: "Compare like for like",
-    detail:
-      "Review specification fit, sample requirements, order quantities, pricing basis and proposed lead times. Identify missing information before moving forward.",
-    outcome: "A comparison of options and outstanding checks.",
-  },
-  {
-    focus: "Align the parties",
-    detail:
-      "Clarify the offer, responsibilities and points for negotiation. Discuss product acceptance, payment arrangements and delivery terms with the parties involved.",
-    outcome: "Commercial details ready for confirmation by both parties.",
-  },
-  {
-    focus: "Follow the order",
-    detail:
-      "Coordinate communication around samples, order status, packaging, documents and shipping arrangements. Requirements depend on the goods and destination.",
-    outcome: "An agreed scope of coordination and order milestones.",
-  },
-  {
-    focus: "Review and improve",
-    detail:
-      "Review product feedback, delivery experience and future requirements. Use the findings to refine specifications and planning for subsequent opportunities.",
-    outcome: "Clearer priorities for the next order or market opportunity.",
+    id: "manufacturers",
+    audience: "Egyptian manufacturers",
+    stages: [
+      {
+        title: "Product submission",
+        body: "Share product details, the Egyptian factory location, production capability and your export objective.",
+      },
+      {
+        title: "Manufacturer qualification",
+        body: "Confirm the manufacturing operation and your authority to share product information with prospective buyers.",
+      },
+      {
+        title: "Export opportunity assessment",
+        body: "Review competitiveness, available documentation and gaps that could affect export readiness.",
+      },
+      {
+        title: "Market selection",
+        body: "Agree on priority markets, buyer profiles and approved product material before outreach.",
+      },
+      {
+        title: "Buyer discovery",
+        body: "Research importers, distributors and other relevant buyers that fit the agreed product and market profile.",
+      },
+      {
+        title: "Commercial outreach",
+        body: "Introduce the approved offer to selected prospects and record buyer responses.",
+      },
+      {
+        title: "Lead qualification",
+        body: "Assess purchasing relevance and separate prospects, qualified leads, active inquiries and confirmed commercial opportunities in reporting.",
+      },
+      {
+        title: "Deal development",
+        body: "Coordinate requests for quotation, samples and follow-up. The manufacturer approves its quotations and commercial commitments.",
+      },
+      {
+        title: "Order coordination",
+        body: "Follow agreed production, documentation and logistics milestones and review opportunities for repeat orders.",
+      },
+    ],
   },
 ] as const;
 
@@ -127,62 +114,90 @@ export const industries = [
   "Furniture",
 ] as const;
 
-export const inquiryTypes = [
-  "I Want to Import",
-  "I Want to Export",
-  "I Need a Supplier",
-  "I Am a Manufacturer",
-  "Business Partnership",
-] as const;
-
 export const faqs = [
   {
     id: "services",
+    audience: "shared",
     question: "What does STANDARDS do?",
     answer:
-      "STANDARDS focuses on international trading, product sourcing, supplier discovery, buyer–supplier matchmaking, procurement coordination, export market development and trade logistics coordination.",
+      "STANDARDS helps international buyers source, evaluate and manage Egyptian suppliers. Its export development division helps Egyptian manufacturers identify buyers, develop commercial opportunities and coordinate export orders.",
   },
   {
     id: "products",
+    audience: "shared",
     question: "Which products and sectors do you focus on?",
     answer:
-      "Our five focus sectors are Packaging Materials, Chemicals, Building Materials, Food & Beverages, and Furniture. The Industries page describes the product lines within each sector.",
+      "Our focus sectors are Packaging Materials, Chemicals, Building Materials, Food & Beverages, and Furniture. The Industries page lists product examples. We assess each inquiry based on its product, requirements and destination.",
   },
   {
     id: "sourcing",
-    question: "Can you help me find a supplier?",
+    audience: "buyer",
+    question: "Can you help me find an Egyptian supplier or assess one I already work with?",
     answer:
-      "Supplier discovery and global sourcing are part of our services. The process starts with your product specifications, required quantity, target market and commercial requirements, so suitable options can be evaluated.",
+      "Yes. For a new search, share the product specification, quantity and destination. For an existing supplier, tell us what you want assessed or managed. The agreed scope can cover verification, order follow-up or local representation.",
+  },
+  {
+    id: "supplier-evidence",
+    audience: "buyer",
+    question: "What does a supplier assessment include?",
+    answer:
+      "Depending on the agreed scope, an assessment can cover company existence, manufacturing capability, available certificates and factory visit findings. The report distinguishes documented findings, supplier statements and outstanding checks.",
   },
   {
     id: "export",
-    question: "Can manufacturers explore export opportunities?",
+    audience: "manufacturer",
+    question: "Who can use Export Development Services?",
     answer:
-      "Export market development and buyer–supplier matchmaking support producers looking for international markets. Share your product range, production capacity and target countries as a starting point.",
+      "This division is for Egyptian manufacturers, including first-time exporters, existing exporters seeking additional orders or new markets, private-label manufacturers and companies looking for international distributors. You can start with a product brief even if you have yet to choose a target market.",
+  },
+  {
+    id: "lead-stages",
+    audience: "manufacturer",
+    question: "How do you report the progress of international buyer outreach?",
+    answer:
+      "An identified prospect shows a researched fit. A qualified lead meets agreed fit and interest criteria. An active inquiry asks for an actionable item such as a quote or sample. A confirmed commercial opportunity has a specific requirement and a next step validated by both parties. Accepted purchase orders are tracked separately.",
   },
   {
     id: "requirements",
-    question: "What details should I prepare for a trade inquiry?",
+    audience: "buyer",
+    question: "What should I prepare for a sourcing request?",
     answer:
-      "Prepare your company details, product description, technical specifications, quantity and delivery country. Drawings, packaging requirements and any required certifications can help clarify the request.",
+      "Share your company details, product description, desired specifications, quantity and destination. If known, include your timeline, packaging requirements and any documents or certifications that suppliers need to provide.",
+  },
+  {
+    id: "manufacturer-brief",
+    audience: "manufacturer",
+    question: "What should I include when submitting my product?",
+    answer:
+      "Share your company and factory location in Egypt, products, production capability and export objective. Add target markets, available certificates, product literature and capacity information when relevant. Confirm that you can share any material intended for prospective buyers.",
   },
   {
     id: "terms",
-    question: "How are prices, quantities and delivery timelines determined?",
+    audience: "shared",
+    question: "Who approves quotations, orders and commercial commitments?",
     answer:
-      "These details depend on the product specifications, supplier, order volume and destination. They need to be confirmed for the specific request rather than assumed from a general product description.",
+      "The relevant buyer and manufacturer approve their own commercial commitments. STANDARDS can compare quotations and coordinate communications within the agreed scope. Prices, quantities, delivery terms and timelines depend on the specific offer.",
   },
   {
     id: "logistics",
-    question: "What does trade and logistics coordination include?",
+    audience: "shared",
+    question: "How do you handle inspection, freight, customs and cargo insurance?",
     answer:
-      "It covers coordination with logistics partners on shipping arrangements, trade documents and delivery timelines. The scope is defined for each order; requirements vary by product and destination.",
+      "We can coordinate with independent inspectors and relevant logistics, customs and insurance providers as needed. The appropriate independent or authorized provider performs the service. Responsibilities and documentation are agreed for each engagement.",
+  },
+  {
+    id: "conflicts",
+    audience: "shared",
+    question: "What happens if both parties ask STANDARDS to represent them?",
+    answer:
+      "We identify overlapping roles, disclose relevant incentives and seek informed written consent before proceeding with both parties. Confidential information remains protected under the agreed arrangements. If a conflict remains unresolved, we decline or step away from the affected role.",
   },
   {
     id: "online-inquiry",
-    question: "Can I send an inquiry through the website now?",
+    audience: "shared",
+    question: "How do I send an inquiry?",
     answer:
-      "Online inquiry sending is not enabled yet. The Contact page lets you enter and check buyer or partner details, but submitting the form does not send them to STANDARDS.",
+      "Prepare a sourcing or manufacturer brief on the relevant inquiry page, then send it using your email application or contact us through WhatsApp. The website neither transmits the inquiry nor uploads documents. Add relevant attachments in your chosen application.",
   },
 ] as const;
 
@@ -303,12 +318,6 @@ export const mediaCredits = [
     url: "https://commons.wikimedia.org/wiki/File:2021-12-10_-_Visita_a_las_instalaciones_de_la_bodega_%E2%80%98Jes%C3%BAs_del_Perd%C3%B3n%E2%80%99_-_51737878759.jpg",
   },
   {
-    item: "Building materials — reinforcement steel (cropped; crop licensed CC BY-SA 4.0)",
-    author: "W.carter",
-    license: "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
-    url: "https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg",
-  },
-  {
     item: "Packaging, chemicals, food and furniture photos",
     author: "Openverse (StockSnap / rawpixel)",
     license: "CC0",
@@ -321,168 +330,3 @@ export const SITE_URL = (import.meta.env["VITE_SITE_URL"] || "https://standards-
   /\/+$/,
   "",
 );
-
-type ServiceDetail = {
-  audience: string;
-  problems: string[];
-  scope: string[];
-  deliverables: string[];
-  faq: { q: string; a: string }[];
-};
-
-/** Per-service detail content, keyed by service id. Describes coordination/advisory scope only, no regulated activities. */
-export const serviceDetails: Record<string, ServiceDetail> = {
-  trading: {
-    audience:
-      "Importers, exporters and procurement teams trading goods between Egypt and international markets.",
-    problems: [
-      "Unclear product specifications between buyer and seller",
-      "Slow or fragmented offer and negotiation cycles",
-      "Little visibility after an order is placed",
-    ],
-    scope: [
-      "Clarify product specifications and commercial terms",
-      "Prepare and compare offers",
-      "Coordinate negotiation between parties",
-      "Follow up orders through to delivery",
-    ],
-    deliverables: [
-      "Agreed product specification summary",
-      "Structured commercial offer",
-      "Order follow-up updates",
-    ],
-    faq: [
-      {
-        q: "Do you trade on our behalf?",
-        a: "The commercial role is agreed per transaction and confirmed in writing before any order proceeds.",
-      },
-    ],
-  },
-  sourcing: {
-    audience: "Buyers who need a specific product at a defined quality, specification and budget.",
-    problems: [
-      "Too many unverified supplier options",
-      "Offers that are hard to compare",
-      "Specifications lost in translation",
-    ],
-    scope: [
-      "Understand buyer requirements",
-      "Identify potential suppliers",
-      "Coordinate sourcing inquiries",
-      "Obtain and compare commercial offers",
-      "Support the purchasing decision",
-    ],
-    deliverables: [
-      "Requirements brief",
-      "Comparison of shortlisted offers",
-      "Recommendation for next steps",
-    ],
-    faq: [
-      {
-        q: "What do you need to start sourcing?",
-        a: "Product description, specifications, estimated quantity, destination country and target timeline.",
-      },
-    ],
-  },
-  suppliers: {
-    audience:
-      "Companies looking for capable manufacturers or suppliers for a new or existing product line.",
-    problems: [
-      "Uncertainty about supplier capacity",
-      "Missing or inconsistent documentation",
-      "Difficulty building a reliable shortlist",
-    ],
-    scope: [
-      "Supplier identification",
-      "Capability assessment based on provided information",
-      "Documentation review",
-      "Supplier shortlisting",
-      "Highlighting commercial risk considerations",
-    ],
-    deliverables: [
-      "Supplier shortlist with key details",
-      "Summary of documents received",
-      "Points to clarify before ordering",
-    ],
-    faq: [
-      {
-        q: "Do you certify suppliers?",
-        a: "No. We review the information and documents suppliers provide; we do not issue independent certification.",
-      },
-    ],
-  },
-  matchmaking: {
-    audience: "Manufacturers seeking serious buyers, and buyers seeking qualified suppliers.",
-    problems: ["Introductions that don't fit real needs", "Time lost with unqualified contacts"],
-    scope: [
-      "Connect buyers and suppliers",
-      "Facilitate commercial introductions",
-      "Coordinate early discussions",
-      "Support relationship development",
-    ],
-    deliverables: ["Introduction summary for each party", "Coordinated first discussion"],
-    faq: [
-      {
-        q: "How are matches chosen?",
-        a: "On fit: product, specification, volume, market and commercial terms, rather than the number of introductions.",
-      },
-    ],
-  },
-  procurement: {
-    audience:
-      "Procurement teams managing quotations, samples and documents across several parties.",
-    problems: ["Scattered communication between parties", "Delays between offer and delivery"],
-    scope: [
-      "Coordinate quotations and samples",
-      "Organise documentation exchange",
-      "Keep parties aligned on schedule",
-    ],
-    deliverables: ["Procurement status updates", "Organised document set for the order"],
-    faq: [
-      {
-        q: "Can you handle samples?",
-        a: "We coordinate sample requests and communication; arrangements are confirmed per order.",
-      },
-    ],
-  },
-  export: {
-    audience: "Producers and exporters exploring new international markets.",
-    problems: [
-      "Limited knowledge of target markets",
-      "Difficulty reaching potential buyers abroad",
-    ],
-    scope: [
-      "Review target markets with you",
-      "Help prepare your commercial offer",
-      "Identify potential buyers",
-      "Facilitate introductions and market-entry discussions",
-    ],
-    deliverables: ["Target market notes", "Prepared offer outline", "Buyer introduction plan"],
-    faq: [
-      {
-        q: "What should exporters share first?",
-        a: "Your product range, production capacity, current export markets and target countries.",
-      },
-    ],
-  },
-  logistics: {
-    audience: "Buyers and sellers who need shipping, documents and timelines kept in line.",
-    problems: [
-      "Misaligned shipping and document timelines",
-      "Unclear responsibility between parties",
-    ],
-    scope: [
-      "Coordinate with logistics partners",
-      "Shipment-related communication",
-      "Trade document coordination",
-      "Follow-up with relevant trading parties",
-    ],
-    deliverables: ["Shipment coordination updates", "Document checklist for the order"],
-    faq: [
-      {
-        q: "Are you a freight forwarder or customs broker?",
-        a: "No. We coordinate with licensed logistics partners; regulated activities are performed by them.",
-      },
-    ],
-  },
-};

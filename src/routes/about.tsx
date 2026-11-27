@@ -1,20 +1,21 @@
 import { SITE_URL } from "@/lib/site-content";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import tradeImage from "@/assets/about-international-trade.jpg";
 import { PageHero, CtaBand } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Standards for International Trade" },
+      { title: "About STANDARDS INTERNATIONAL | Sourcing & Export Development" },
       {
         name: "description",
-        content: "Our mission, vision and values as an Egyptian international trading company.",
+        content:
+          "Learn how STANDARDS supports international buyers sourcing from Egypt and Egyptian manufacturers developing exports.",
       },
       { property: "og:title", content: "About STANDARDS" },
       {
         property: "og:description",
-        content: "Mission, vision, values and approach of STANDARDS for International Trade.",
+        content: "Commercial support for international buyers and Egyptian manufacturers.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,10 +27,24 @@ export const Route = createFileRoute("/about")({
 });
 
 const values = [
-  ["Integrity", "We say what we can deliver, and deliver what we say."],
-  ["Precision", "Clear specifications and careful evaluation guide every decision."],
-  ["Partnership", "We aim for long-term relationships, not single transactions."],
-  ["Ambition", "We look beyond borders for the best opportunities for our partners."],
+  ["Reliability", "Set milestones and follow up on the commitments within our scope."],
+  ["Transparency", "Share findings, open questions and the basis for recommendations."],
+  [
+    "Commercial intelligence",
+    "Assess product fit, supplier evidence and market demand before recommending a next step.",
+  ],
+  [
+    "Professional execution",
+    "Define responsibilities and coordinate actions after customer approval.",
+  ],
+  [
+    "Long-term partnerships",
+    "Use feedback from each engagement to improve repeat sourcing or sales activity.",
+  ],
+  [
+    "International market expertise",
+    "Account for destination requirements and commercial conditions when assessing opportunities.",
+  ],
 ];
 
 function About() {
@@ -37,22 +52,37 @@ function About() {
     <>
       <PageHero
         eyebrow="About us"
-        title="An Egyptian trading house with international ambition."
-        intro="We connect businesses with products, partners and markets across borders, guided by the standards in our name."
+        title="A commercial partner for sourcing and export development"
+        intro="STANDARDS helps international buyers work with Egyptian suppliers and helps Egyptian manufacturers develop international sales opportunities. Each division can be engaged independently."
       />
-      <section className="container-x grid gap-16 py-24 md:grid-cols-2">
-        <div>
-          <p className="eyebrow">Mission</p>
-          <p className="mt-4 text-2xl font-display font-semibold text-navy">
-            To make international trade clearer, safer and more rewarding for the businesses we
-            serve.
+      <section className="container-x grid gap-10 py-16 md:grid-cols-2">
+        <div className="border-t-2 border-primary pt-5">
+          <h2 className="font-serif text-2xl font-medium text-navy">
+            International Buyer Services
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Find Egyptian suppliers, evaluate the evidence and coordinate purchasing, production
+            follow-up or local representation.
           </p>
+          <Link
+            to="/international-buyer-services"
+            className="mt-4 inline-block font-semibold text-primary hover:underline"
+          >
+            Explore buyer services
+          </Link>
         </div>
-        <div>
-          <p className="eyebrow">Vision</p>
-          <p className="mt-4 text-2xl font-display font-semibold text-navy">
-            To become a trusted reference for international trading partnerships from Egypt.
+        <div className="border-t-2 border-navy pt-5">
+          <h2 className="font-serif text-2xl font-medium text-navy">Export Development Services</h2>
+          <p className="mt-3 text-muted-foreground">
+            Egyptian manufacturers can assess readiness, choose markets, approach qualified buyers
+            and develop commercial opportunities.
           </p>
+          <Link
+            to="/export-development-services"
+            className="mt-4 inline-block font-semibold text-primary hover:underline"
+          >
+            Explore export development services
+          </Link>
         </div>
       </section>
       <img
@@ -68,7 +98,7 @@ function About() {
         <h2 className="mt-4 text-3xl font-serif font-medium tracking-tight md:text-5xl">
           What we stand for
         </h2>
-        <div className="mt-12 grid gap-10 md:grid-cols-4">
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
           {values.map(([t, b]) => (
             <div key={t} className="border-t-2 border-primary pt-5">
               <h3 className="text-xl font-bold">{t}</h3>
@@ -80,13 +110,20 @@ function About() {
       <section className="border-t border-border bg-card">
         <div className="container-x grid gap-12 py-24 md:grid-cols-2">
           <h2 className="text-3xl font-serif font-medium tracking-tight md:text-4xl">
-            Our professional approach
+            Roles, approvals and confidentiality
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Every engagement starts with listening. We define requirements together, evaluate
-            options objectively and keep every party informed — from the first inquiry to the final
-            delivery.
-          </p>
+          <div className="space-y-4 text-lg text-muted-foreground">
+            <p>
+              We agree the scope and authority for each engagement. Customers approve commercial
+              commitments. Independent or authorized providers perform regulated services.
+            </p>
+            <p>
+              If buyer and manufacturer engagements overlap, we identify and disclose our roles and
+              relevant incentives. We work with both parties only with informed written consent and
+              appropriate confidentiality safeguards. If a conflict remains unresolved, we decline
+              or step away from the affected role.
+            </p>
+          </div>
         </div>
       </section>
       <CtaBand />

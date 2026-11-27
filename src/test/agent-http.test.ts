@@ -31,17 +31,38 @@ describe("Public crawler resources", () => {
     const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
     expect(xml.querySelector("parsererror")).toBeNull();
     const urls = [...xml.querySelectorAll("loc")].map((node) => node.textContent);
-    expect(urls).toHaveLength(17);
-    expect(new Set(urls).size).toBe(17);
+    expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toEqual(
       expect.arrayContaining([
         `${SITE_URL}/about`,
         `${SITE_URL}/contact`,
         `${SITE_URL}/terms`,
         `${SITE_URL}/privacy`,
-        `${SITE_URL}/services/logistics`,
+        `${SITE_URL}/international-buyer-services`,
+        `${SITE_URL}/international-buyer-services/supplier-verification`,
+        `${SITE_URL}/export-development-services`,
+        `${SITE_URL}/export-development-services/export-lead-generation`,
+        `${SITE_URL}/submit-a-sourcing-request`,
+        `${SITE_URL}/submit-your-product`,
       ]),
     );
+    expect(urls.some((url) => url?.startsWith(`${SITE_URL}/services/`))).toBe(false);
+  });
+
+  it("redirects old Markdown without advertising the aliases", async () => {
+    const service = (await get("/services/suppliers.md"))!;
+    expect(service.status).toBe(301);
+    expect(service.headers.get("Location")).toBe(
+      "/international-buyer-services/supplier-verification.md",
+    );
+    expect((await get("/services/logistics.md"))!.headers.get("Location")).toBe(
+      "/international-buyer-services.md",
+    );
+    expect((await get("/contact.md?type=partner"))!.headers.get("Location")).toBe(
+      "/submit-your-product.md",
+    );
+    expect(await get("/contact?type=buyer", { headers: { Accept: "text/markdown" } })).toBeNull();
+    expect(await get("/services/unknown.md")).toBeNull();
   });
 
   it("serves llms.txt and faithful explicit or negotiated Markdown", async () => {
@@ -54,6 +75,9 @@ describe("Public crawler resources", () => {
     expect(markdown).not.toContain("<html");
     expect(await (await get("/index.md"))!.text()).toBe(markdown);
     expect(await (await get("/privacy.md"))!.text()).toContain("Google Fonts");
+    const exportOverview = await (await get("/export-development-services.md"))!.text();
+    expect(exportOverview).toContain("International Buyer Discovery");
+    expect(exportOverview).toContain("/submit-your-product?intent=find-buyers");
     expect(await (await get("/credits.md"))!.text()).toContain("\n\nAuthor:");
     expect(await get("/unknown.md")).toBeNull();
   });

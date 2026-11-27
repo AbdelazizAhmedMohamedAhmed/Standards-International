@@ -15,7 +15,7 @@ import { SITE_URL } from "@/lib/site-content";
 import { Header, Footer } from "@/components/site/SiteChrome";
 import { PublicAgentTools } from "@/components/site/PublicAgentTools";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
-import { organizationSchema } from "@/lib/public-site";
+import { organizationSchema, publicBrandName, publicPositioning } from "@/lib/public-site";
 
 function NotFoundComponent() {
   return (
@@ -79,15 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Standards for International Trade" },
+      { title: publicBrandName },
       {
         name: "description",
-        content:
-          "International trading, global sourcing and trusted commercial partnerships from Egypt.",
+        content: publicPositioning,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:site_name", content: "Standards for International Trade" },
+      { property: "og:site_name", content: publicBrandName },
       { property: "og:image", content: `${SITE_URL}/standards-icon.jpg` },
       {
         property: "og:image:alt",
@@ -113,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "WebSite",
           "@id": `${SITE_URL}/#website`,
           publisher: { "@id": `${SITE_URL}/#organization` },
-          name: "STANDARDS for International Trade",
+          name: publicBrandName,
           url: SITE_URL,
         }),
       },

@@ -7,7 +7,8 @@ import { getWhatsAppLink } from "@/lib/whatsapp";
 
 const nav = [
   { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
+  { to: "/international-buyer-services", label: "Buyer Services" },
+  { to: "/export-development-services", label: "Export Development" },
   { to: "/industries", label: "Industries" },
   { to: "/how-we-work", label: "How We Work" },
   { to: "/faq", label: "FAQ" },
@@ -32,7 +33,7 @@ export function Header() {
         <Link to="/" aria-label="Home">
           <Logo />
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-8">
           {nav.map((n) => (
             <Link
               key={n.to}
@@ -50,7 +51,7 @@ export function Header() {
             to="/contact"
             className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-navy"
           >
-            Trade Inquiry
+            Contact
           </Link>
         </nav>
         <button
@@ -96,8 +97,8 @@ export function Footer() {
         <div className="md:col-span-2">
           <Logo inverse />
           <p className="mt-6 max-w-sm text-sm text-navy-foreground/70">
-            International trading, global sourcing and trusted commercial partnerships, based in
-            Egypt.
+            International sourcing and export development for international buyers and Egyptian
+            manufacturers.
           </p>
         </div>
         <div>
@@ -142,18 +143,16 @@ export function Footer() {
             WhatsApp: {companyContact.whatsappDisplay}
           </a>
           <Link
-            to="/contact"
-            search={{ type: "buyer" }}
+            to="/submit-a-sourcing-request"
             className="mt-4 block text-sm underline underline-offset-4"
           >
-            Request product sourcing
+            Submit a Sourcing Request
           </Link>
           <Link
-            to="/contact"
-            search={{ type: "partner" }}
+            to="/submit-your-product"
             className="mt-3 block text-sm underline underline-offset-4"
           >
-            Become a trade partner
+            Submit Your Product
           </Link>
         </div>
       </div>
@@ -204,14 +203,22 @@ export function CtaBand() {
     <section className="bg-navy text-navy-foreground">
       <div className="container-x flex flex-col items-start justify-between gap-8 border-t border-gold/40 py-20 md:flex-row md:items-center">
         <h2 className="max-w-2xl font-serif text-3xl font-medium tracking-tight text-navy-foreground md:text-5xl">
-          Have a product to source or a market to reach?
+          Source from Egypt or develop your exports
         </h2>
-        <Link
-          to="/contact"
-          className="bg-primary px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-primary-foreground transition hover:bg-background hover:text-navy"
-        >
-          Send a trade inquiry
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            to="/submit-a-sourcing-request"
+            className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-background hover:text-navy"
+          >
+            Submit a Sourcing Request
+          </Link>
+          <Link
+            to="/submit-your-product"
+            className="border border-navy-foreground/60 px-5 py-3 text-sm font-semibold transition hover:bg-background hover:text-navy"
+          >
+            Submit Your Product
+          </Link>
+        </div>
       </div>
     </section>
   );

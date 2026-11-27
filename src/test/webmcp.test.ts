@@ -21,8 +21,36 @@ describe("Public browser tools", () => {
     const data = JSON.parse(response.content[0]!.text);
     expect(data.email).toBe("partner@standards-intl.com");
     expect(data.sendingEnabled).toBe(false);
+    expect(data.url).toMatch(/\/submit-your-product$/);
+    expect(data.audience).toBe("Egyptian manufacturers");
     dispose();
     expect(unregisterTool).toHaveBeenCalledTimes(4);
+  });
+
+  it("lists both divisions’ services and resolves old service IDs to current destinations", () => {
+    const listing = executePublicAgentTool("get_trade_services");
+    expect(listing).toHaveProperty(
+      "services",
+      expect.arrayContaining([
+        expect.objectContaining({
+          division: "International Buyer Services",
+          title: "Supplier Verification & Assessment",
+        }),
+        expect.objectContaining({
+          division: "Export Development Services",
+          title: "International Lead Generation",
+        }),
+      ]),
+    );
+    expect(executePublicAgentTool("get_trade_services", { serviceId: "suppliers" })).toMatchObject({
+      id: "suppliers",
+      url: expect.stringMatching(/\/international-buyer-services\/supplier-verification$/),
+      title: "Supplier Verification & Assessment",
+    });
+    expect(executePublicAgentTool("get_trade_services", { serviceId: "trading" })).toMatchObject({
+      status: "legacy",
+      url: expect.stringMatching(/\/services$/),
+    });
   });
 
   it("rejects private paths, arbitrary arguments and unsupported business actions", () => {

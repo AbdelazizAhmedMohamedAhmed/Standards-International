@@ -24,7 +24,7 @@ export function mcpServerCard() {
     $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
     ...publicMcpIdentity,
     description:
-      "Read-only company information, trade services, inquiry guidance and public website pages.",
+      "Read-only company information, Egyptian sourcing and export development services, inquiry guidance and public website pages.",
     websiteUrl: SITE_URL,
     icons: [{ src: `${SITE_URL}/standards-favicon.png`, mimeType: "image/png", sizes: ["64x64"] }],
     remotes: [

@@ -1,6 +1,27 @@
-import { companyContact, industries, services, serviceDetails } from "./site-content";
+import { companyContact, industries } from "./site-content";
+import { divisions } from "./division-content";
+import { legacyServiceDestinations } from "./service-paths";
 import { getWhatsAppLink } from "./whatsapp";
-import { canonicalPageUrl, findPublicPage, publicPages, renderPageMarkdown } from "./public-site";
+import {
+  canonicalPageUrl,
+  findPublicPage,
+  publicBrandName,
+  publicPages,
+  publicPositioning,
+  renderPageMarkdown,
+} from "./public-site";
+
+const publishedServices = divisions.flatMap((division) =>
+  division.services.map((service) => ({
+    ...service,
+    id: `${division.id}:${service.slug}`,
+    division: division.title,
+    short: service.description,
+    url: canonicalPageUrl(
+      service.detail ? `/${division.slug}/${service.slug}` : `/${division.slug}#${service.slug}`,
+    ),
+  })),
+);
 
 export const publicAgentTools = [
   {
@@ -18,15 +39,18 @@ export const publicAgentTools = [
   },
   {
     name: "get_trade_services",
-    title: "Standards trade services",
+    title: "Standards sourcing and export development services",
     description:
-      "List public trade services, or read the scope and deliverables of one service by its published ID.",
+      "List services for both divisions or read one service’s scope, deliverable and limitations by ID.",
     inputSchema: {
       type: "object" as const,
       properties: {
         serviceId: {
           type: "string",
-          enum: services.map((service) => service.id),
+          enum: [
+            ...publishedServices.map((service) => service.id),
+            ...Object.keys(legacyServiceDestinations),
+          ],
           description: "Optional published service ID; omit to list all services.",
         },
       },
@@ -41,7 +65,7 @@ export const publicAgentTools = [
   },
   {
     name: "get_inquiry_guidance",
-    title: "Prepare a buyer or partner inquiry",
+    title: "Prepare a buyer or Egyptian manufacturer inquiry",
     description:
       "Explain what to prepare and which public email to contact. Does not send messages, upload files or create orders.",
     inputSchema: {
@@ -49,8 +73,9 @@ export const publicAgentTools = [
       properties: {
         journey: {
           type: "string",
-          enum: ["buyer", "partner"],
-          description: "Buyer sourcing request or manufacturer/export partner inquiry.",
+          enum: ["buyer", "export", "partner"],
+          description:
+            "Buyer sourcing request or Egyptian manufacturer export inquiry. Partner is an alias for export.",
         },
       },
       required: ["journey"],
@@ -102,7 +127,8 @@ export function executePublicAgentTool(name: string, value: unknown = {}): objec
     case "get_company_information": {
       checkedArguments(value, []);
       return {
-        name: "Standards for International Trade",
+        name: publicBrandName,
+        positioning: publicPositioning,
         ...companyContact,
         whatsappUrl: getWhatsAppLink(),
         industries,
@@ -111,53 +137,63 @@ export function executePublicAgentTool(name: string, value: unknown = {}): objec
     }
     case "get_trade_services": {
       const args = checkedArguments(value, ["serviceId"]);
-      if (args["serviceId"] === undefined)
-        return {
-          services: services.map((service) => ({
-            ...service,
-            url: canonicalPageUrl(`/services/${service.id}`),
-          })),
-        };
-      const service = services.find((item) => item.id === args["serviceId"]);
-      if (!service) throw new Error("Choose a published service ID.");
-      return {
-        ...service,
-        ...serviceDetails[service.id],
-        url: canonicalPageUrl(`/services/${service.id}`),
-      };
+      const serviceId = args["serviceId"];
+      if (serviceId === undefined) return { services: publishedServices };
+      const service = publishedServices.find((item) => item.id === serviceId);
+      if (service) return service;
+      const destination =
+        typeof serviceId === "string" && Object.hasOwn(legacyServiceDestinations, serviceId)
+          ? legacyServiceDestinations[serviceId]
+          : undefined;
+      if (!destination) throw new Error("Choose a published service ID.");
+      const url = canonicalPageUrl(destination);
+      const successor = publishedServices.find((item) => item.url === url);
+      return successor
+        ? { ...successor, id: serviceId, publishedId: successor.id }
+        : {
+            id: serviceId,
+            url,
+            status: "legacy",
+            instructions: "Review the current service portfolio at this destination.",
+          };
     }
     case "get_inquiry_guidance": {
       const args = checkedArguments(value, ["journey"]);
-      if (args["journey"] !== "buyer" && args["journey"] !== "partner")
-        throw new Error("journey must be buyer or partner.");
+      const journey = args["journey"];
+      if (journey !== "buyer" && journey !== "export" && journey !== "partner")
+        throw new Error("journey must be buyer, export, or partner.");
+      const buyer = journey === "buyer";
+      const division = divisions.find(({ id }) => id === (buyer ? "buyer" : "export"))!;
       return {
-        journey: args["journey"],
-        email:
-          args["journey"] === "partner" ? companyContact.partnerEmail : companyContact.salesEmail,
+        journey,
+        url: canonicalPageUrl(division.intakePath),
+        audience: buyer ? "International buyers" : "Egyptian manufacturers",
+        email: buyer ? companyContact.salesEmail : companyContact.partnerEmail,
         whatsappNumber: companyContact.whatsappNumber,
-        whatsappUrl: getWhatsAppLink(args["journey"]),
-        fields:
-          args["journey"] === "buyer"
-            ? [
-                "Name",
-                "Company",
-                "Email",
-                "Country",
-                "Product category",
-                "Specifications",
-                "Quantity",
-                "Destination",
-                "Timeline",
-              ]
-            : [
-                "Name",
-                "Company",
-                "Email",
-                "Country",
-                "Product categories",
-                "Capabilities",
-                "Target markets",
-              ],
+        whatsappUrl: getWhatsAppLink(journey),
+        fields: buyer
+          ? [
+              "Name",
+              "Company name",
+              "Business email",
+              "Company country",
+              "Product category",
+              "Product requirements or supplier scope",
+              "Checks, reporting or support needed",
+              "Quantity",
+              "Destination",
+              "Timeline",
+            ]
+          : [
+              "Name",
+              "Company name",
+              "Business email",
+              "Production site city or governorate in Egypt",
+              "Product categories",
+              "Product and manufacturing capabilities",
+              "Export experience",
+              "Target markets",
+            ],
         sendingEnabled: false,
         instructions:
           "Use the email address or WhatsApp link returned for this inquiry in your own application. Attach specifications or company profiles there. This tool does not send or upload anything.",

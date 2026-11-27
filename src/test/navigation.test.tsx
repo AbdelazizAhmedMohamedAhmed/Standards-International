@@ -47,13 +47,13 @@ describe("Site navigation", () => {
       "href",
       "mailto:partner@standards-intl.com",
     );
-    expect(screen.getByRole("link", { name: "Request product sourcing" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Submit a Sourcing Request" })).toHaveAttribute(
       "href",
-      expect.stringContaining("type=buyer"),
+      "/submit-a-sourcing-request",
     );
-    expect(screen.getByRole("link", { name: "Become a trade partner" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Submit Your Product" })).toHaveAttribute(
       "href",
-      expect.stringContaining("type=partner"),
+      "/submit-your-product",
     );
   });
 });

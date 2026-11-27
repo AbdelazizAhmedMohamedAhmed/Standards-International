@@ -1,4 +1,5 @@
 import { SITE_URL } from "./site-content";
+import { legacyServiceDestinations } from "./service-paths";
 import {
   canonicalPageUrl,
   findPublicPage,
@@ -78,8 +79,32 @@ export function withAgentLinks(response: Response, path: string): Response {
 }
 
 export async function handleAgentRequest(request: Request): Promise<Response | null> {
-  const path = new URL(request.url).pathname;
+  const { pathname: path, searchParams } = new URL(request.url);
   if (path === "/mcp") return handlePublicMcp(request);
+  const serviceId = /^\/services\/([^/]+)\.md$/.exec(path)?.[1];
+  const journey = searchParams.get("type");
+  const contactAlias =
+    (path === "/contact" || path === "/contact.md") &&
+    (journey === "buyer" || journey === "partner");
+  if (path === "/contact" && contactAlias) return null;
+  const serviceDestination =
+    serviceId && Object.hasOwn(legacyServiceDestinations, serviceId)
+      ? legacyServiceDestinations[serviceId]
+      : undefined;
+  const destination = contactAlias
+    ? journey === "buyer"
+      ? "/submit-a-sourcing-request"
+      : "/submit-your-product"
+    : serviceDestination;
+  if (destination) {
+    if (request.method !== "GET" && request.method !== "HEAD")
+      return new Response("Method not allowed.", { status: 405, headers: { Allow: "GET, HEAD" } });
+    const [destinationPath = destination] = destination.split("#");
+    return new Response(null, {
+      status: 301,
+      headers: { Location: markdownPath(destinationPath) },
+    });
+  }
   const reserved = [
     "/robots.txt",
     "/sitemap.xml",

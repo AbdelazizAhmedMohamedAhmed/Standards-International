@@ -1,62 +1,103 @@
 import type { ReactNode } from "react";
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, Outlet, RouterProvider } from "@tanstack/react-router";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 
 afterEach(cleanup);
 
-async function renderContact(type: "buyer" | "partner" = "buyer") {
-  // Exercise the real route tree without the document shell or remote stylesheets.
+async function renderRoute(path: string) {
   routeTree.update({ component: Outlet });
   Object.assign(routeTree.options, {
     shellComponent: ({ children }: { children: ReactNode }) => <>{children}</>,
   });
   const router = createRouter({
     routeTree,
-    history: createMemoryHistory({ initialEntries: [`/contact?type=${type}`] }),
+    history: createMemoryHistory({ initialEntries: [path] }),
     context: { queryClient: new QueryClient() },
   });
   render(<RouterProvider router={router} />);
-  await router.load();
-  return screen.findByRole("button", { name: "Check inquiry details" });
+  await act(() => router.load());
 }
 
+const prepare = async () => screen.findByRole("button", { name: "Prepare inquiry draft" });
+const enter = (label: string | RegExp, value: string) =>
+  fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
 describe("Inquiry preparation", () => {
-  it("explains email delivery before a visitor fills out the checklist", async () => {
-    await renderContact();
-    expect(screen.getByText("Send your inquiry by email or WhatsApp")).toBeInTheDocument();
-    expect(screen.getByText(/Online sending is not enabled yet/)).toBeInTheDocument();
-    expect(
-      screen
-        .getAllByRole("link", { name: "sales@standards-intl.com" })
-        .every((link) => link.getAttribute("href") === "mailto:sales@standards-intl.com"),
-    ).toBe(true);
+  it("keeps general contact separate from the two inquiry checklists", async () => {
+    await renderRoute("/contact?type=unknown");
+    expect(await screen.findByRole("link", { name: "Submit a Sourcing Request" })).toHaveAttribute(
+      "href",
+      "/submit-a-sourcing-request",
+    );
+    expect(screen.getByRole("link", { name: "Submit Your Product" })).toHaveAttribute(
+      "href",
+      "/submit-your-product",
+    );
+    expect(screen.getByRole("link", { name: "info@standards-intl.com" })).toHaveAttribute(
+      "href",
+      "mailto:info@standards-intl.com",
+    );
+    expect(screen.queryByRole("button", { name: "Prepare inquiry draft" })).not.toBeInTheDocument();
   });
 
-  it("focuses the first invalid field and associates its error", async () => {
-    fireEvent.click(await renderContact());
-    const first = screen.getByLabelText(/^Name/);
+  it.each([
+    ["buyer", "Submit a Sourcing Request", "Email your requirements", "sales@standards-intl.com"],
+    ["partner", "Submit Your Product", "Email your product details", "partner@standards-intl.com"],
+  ])(
+    "routes the legacy %s inquiry to its new contact channel",
+    async (type, heading, link, email) => {
+      await renderRoute(`/contact?type=${type}`);
+      expect(await screen.findByRole("heading", { name: heading })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: link })).toHaveAttribute("href", `mailto:${email}`);
+    },
+  );
+
+  it("prefills recognised intent and sector and focuses the first invalid field", async () => {
+    await renderRoute("/submit-a-sourcing-request?intent=verification&sector=building-materials");
+    fireEvent.click(await prepare());
+    expect(screen.getByLabelText("What would you like help with?")).toHaveValue("verification");
+    expect(screen.getByLabelText(/^Product category/)).toHaveValue("Building Materials");
+    expect(screen.getByLabelText("Supplier or product scope")).toBeRequired();
+    const first = screen.getByLabelText("Name");
     expect(first).toHaveFocus();
     expect(first).toHaveAttribute("aria-invalid", "true");
     expect(first).toHaveAccessibleDescription("This field is required.");
     expect(screen.getByRole("alert")).toHaveTextContent("Please check the highlighted fields");
   });
 
-  it("offers distinct buyer and partner paths without incomplete tab semantics", async () => {
-    await renderContact("partner");
-    expect(screen.getByRole("button", { name: "Become a Trade Partner" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
+  it("requires a manufacturer with production in Egypt and prepares a local draft for a first exporter", async () => {
+    await renderRoute("/submit-your-product?intent=invalid&sector=invalid");
+    const button = await prepare();
+    expect(screen.getByLabelText("What would you like help with?")).toHaveValue("product");
+    expect(screen.getByLabelText(/^Product category/)).toHaveValue("");
+    enter("Name", "Test Contact");
+    enter("Company name", "Test Factory");
+    enter("Business email", "contact@example.com");
+    enter(/^Do you represent/, "No");
+    enter(/^Production site/, "Giza");
+    enter("Product and manufacturing capabilities", "Carton packaging");
+    enter(/^Export experience/, "Preparing for first export");
+    fireEvent.click(button);
+    expect(screen.getByLabelText(/^Do you represent/)).toHaveFocus();
+    expect(screen.getByLabelText(/^Do you represent/)).toHaveAccessibleDescription(
+      "This service is for companies that manufacture the product in Egypt.",
     );
-    expect(screen.getByRole("button", { name: "Request Product Sourcing" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
+    expect(screen.queryByLabelText("Inquiry draft")).not.toBeInTheDocument();
+    enter(/^Do you represent/, "Yes");
+    fireEvent.click(button);
+    const draft = screen.getByLabelText<HTMLTextAreaElement>("Inquiry draft").value;
+    expect(draft).toContain("Inquiry: Introduce a product manufactured in Egypt");
+    expect(draft).toContain("Product and manufacturing capabilities: Carton packaging");
+    expect(screen.getByRole("status")).toHaveTextContent("Copy it into your chosen app");
+    expect(
+      screen.getByRole("link", { name: /Chat on WhatsApp/ }).getAttribute("href"),
+    ).not.toContain("Carton");
+    expect(screen.getByRole("link", { name: "Email your product details" })).toHaveAttribute(
+      "href",
+      "mailto:partner@standards-intl.com",
     );
-    expect(screen.getByLabelText(/^Manufacturing or trading capabilities/)).toBeRequired();
-    expect(screen.queryByLabelText(/^Destination country/)).not.toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "partner@standards-intl.com" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "sales@standards-intl.com" })).toHaveLength(1);
   });
 });

@@ -1,29 +1,14 @@
-import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { services } from "@/lib/site-content";
-import { PageHero, CtaBand } from "@/components/site/SiteChrome";
+import { PageHero } from "@/components/site/SiteChrome";
+import { divisions } from "@/lib/division-content";
+import { divisionHead } from "@/lib/division-seo";
+
+const description =
+  "Explore sourcing and supplier management for international buyers, and export development for Egyptian manufacturers.";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Our Services — Standards for International Trade" },
-      {
-        name: "description",
-        content:
-          "Trading, sourcing, supplier discovery, matchmaking, procurement, export development and logistics coordination.",
-      },
-      { property: "og:title", content: "Services — STANDARDS" },
-      {
-        property: "og:description",
-        content: "Seven trade services from sourcing to logistics coordination.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: `${SITE_URL}/services` },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/services` }],
-  }),
+  head: () => divisionHead("Sourcing and Export Services", description, "/services"),
   component: Services,
 });
 
@@ -32,49 +17,31 @@ function Services() {
     <>
       <PageHero
         eyebrow="Our services"
-        title="From first inquiry to final delivery."
-        intro="Seven connected services that help businesses trade internationally with confidence."
+        title="Sourcing and export development"
+        intro={description}
       />
-      <video
-        src="/videos/standards-services-overview.mp4"
-        poster="/videos/standards-services-overview-poster.jpg"
-        controls
-        playsInline
-        preload="metadata"
-        aria-label="STANDARDS services overview"
-        className="aspect-video w-full bg-navy object-contain"
+      <section
+        className="container-x grid gap-6 py-14 md:grid-cols-2"
+        aria-label="Service divisions"
       >
-        Your browser does not support embedded video.{" "}
-        <a href="/videos/standards-services-overview.mp4">Watch the services overview.</a>
-      </video>
-      <section className="container-x py-12">
-        {services.map((s, i) => (
-          <article
-            key={s.id}
-            id={s.id}
-            className="grid gap-6 border-b border-border py-14 md:grid-cols-12"
-          >
-            <span className="font-display text-5xl font-black text-primary md:col-span-2">
-              0{i + 1}
-            </span>
-            <h2 className="text-2xl font-serif font-medium tracking-tight md:col-span-4 md:text-3xl">
-              {s.title}
-            </h2>
-            <div className="md:col-span-6">
-              <p className="font-semibold text-navy">{s.short}</p>
-              <p className="mt-3 text-muted-foreground">{s.body}</p>
-              <Link
-                to="/services/$serviceId"
-                params={{ serviceId: s.id }}
-                className="mt-4 inline-flex items-center gap-2 font-semibold text-primary"
-              >
-                Scope, deliverables & FAQ <ArrowRight className="size-4" />
-              </Link>
-            </div>
+        {divisions.map((division) => (
+          <article key={division.id} className="border-t-2 border-primary bg-muted p-7">
+            <h2 className="font-serif text-3xl text-navy">{division.title}</h2>
+            <p className="mt-4 text-muted-foreground">{division.description}</p>
+            <Link
+              to={
+                division.id === "buyer"
+                  ? "/international-buyer-services"
+                  : "/export-development-services"
+              }
+              className="mt-5 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Explore {division.title}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
           </article>
         ))}
       </section>
-      <CtaBand />
     </>
   );
 }

@@ -1,25 +1,24 @@
 import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import food from "@/assets/photo-food.jpg";
-import building from "@/assets/photo-building-materials.jpg";
 import packaging from "@/assets/photo-packaging.jpg";
 import chemicals from "@/assets/photo-chemicals.jpg";
 import furniture from "@/assets/photo-furniture.jpg";
 import { industries, industryDescriptions, industryProducts } from "@/lib/site-content";
-import { Button } from "@/components/ui/button";
+import { sectorKey } from "@/lib/inquiry-preparation";
+import { CtaBand } from "@/components/site/SiteChrome";
 
 // Same order as `industries` in site-content.ts
-const photos = [packaging, chemicals, building, food, furniture];
+const photos = [packaging, chemicals, null, food, furniture];
 
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
-      { title: "Industries — Standards for International Trade" },
+      { title: "Industries | Egypt Sourcing & Export Development | STANDARDS" },
       {
         name: "description",
         content:
-          "STANDARDS focuses on packaging materials, chemicals, building materials, food and beverages, and furniture for sourcing and international trade.",
+          "Explore product examples in five sectors for buyer sourcing from Egypt and export development for Egyptian manufacturers.",
       },
       { property: "og:title", content: "Industries — STANDARDS" },
       {
@@ -42,13 +41,14 @@ function Industries() {
       <section className="border-b border-border">
         <div className="container-x flex flex-col justify-between gap-4 py-8 md:flex-row md:items-end md:py-10">
           <div>
-            <p className="eyebrow">STANDARDS / FOR INTERNATIONAL TRADE</p>
+            <p className="eyebrow">Sourcing &amp; export development</p>
             <h1 className="mt-3 text-3xl font-serif font-medium tracking-tight leading-tight md:text-4xl">
               Industries
             </h1>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            Five focused sectors. The same attention to specification, quality and commercial terms.
+            Explore product examples in five focus sectors for sourcing from Egypt and developing
+            exports with Egyptian manufacturers.
           </p>
         </div>
       </section>
@@ -58,23 +58,21 @@ function Industries() {
           <section
             key={name}
             id={`sector-${i + 1}`}
-            className="grid items-center gap-6 py-10 md:grid-cols-2 md:gap-10"
+            className="grid scroll-mt-24 items-center gap-6 py-10 md:grid-cols-2 md:gap-10"
           >
-            <div className={`overflow-hidden bg-muted ${i % 2 ? "md:order-2" : ""}`}>
-              <img
-                src={photos[i]}
-                alt={
-                  name === "Building Materials"
-                    ? "Pallets of stacked clay building blocks"
-                    : `${name}: ${industryDescriptions[i]}`
-                }
-                width={960}
-                height={640}
-                loading={i < 1 ? "eager" : "lazy"}
-                className="aspect-[3/2] w-full object-cover"
-              />
-            </div>
-            <div>
+            {photos[i] && (
+              <div className={`overflow-hidden bg-muted ${i % 2 ? "md:order-2" : ""}`}>
+                <img
+                  src={photos[i] ?? undefined}
+                  alt=""
+                  width={960}
+                  height={640}
+                  loading={i < 1 ? "eager" : "lazy"}
+                  className="aspect-[3/2] w-full object-cover"
+                />
+              </div>
+            )}
+            <div className={photos[i] ? undefined : "md:col-span-2"}>
               <span className="font-display text-xs font-bold text-primary">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -88,26 +86,30 @@ function Industries() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                <Link
+                  to="/submit-a-sourcing-request"
+                  search={{ sector: sectorKey(name), intent: "sourcing" }}
+                  aria-label={`Start a sourcing request for ${name}`}
+                  className="text-sm font-semibold text-primary hover:underline"
+                >
+                  Start a sourcing request
+                </Link>
+                <Link
+                  to="/submit-your-product"
+                  search={{ sector: sectorKey(name), intent: "product" }}
+                  aria-label={`Submit your product in ${name}`}
+                  className="text-sm font-semibold text-navy hover:text-primary hover:underline"
+                >
+                  Submit your product
+                </Link>
+              </div>
             </div>
           </section>
         ))}
       </div>
 
-      <section className="bg-navy text-navy-foreground">
-        <div className="container-x flex flex-col justify-between gap-5 py-8 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-xl font-bold text-navy-foreground">Don't see your product?</h2>
-            <p className="mt-2 text-sm text-navy-foreground/75">
-              Tell us which products you're looking for.
-            </p>
-          </div>
-          <Button asChild className="shrink-0">
-            <Link to="/contact">
-              Send a trade inquiry <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-      </section>
+      <CtaBand />
     </>
   );
 }

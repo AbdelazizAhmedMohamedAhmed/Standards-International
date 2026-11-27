@@ -7,17 +7,17 @@ import { FaqAnswers } from "@/components/site/FaqAnswers";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "Frequently Asked Questions — Standards" },
+      { title: "FAQ | Egypt Sourcing & Export Development | STANDARDS" },
       {
         name: "description",
         content:
-          "Answers about STANDARDS trade services, focus sectors, supplier sourcing, export opportunities and inquiry requirements.",
+          "Answers for international buyers sourcing from Egypt and Egyptian manufacturers developing export opportunities.",
       },
-      { property: "og:title", content: "Trade & Sourcing FAQ — STANDARDS" },
+      { property: "og:title", content: "Sourcing & Export Development FAQ | STANDARDS" },
       {
         property: "og:description",
         content:
-          "Common questions about products, sourcing, export and trade coordination at STANDARDS for International Trade.",
+          "Questions about supplier verification, Egyptian manufacturer eligibility, buyer outreach and inquiry handoff.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,29 +43,51 @@ export const Route = createFileRoute("/faq")({
   component: Faq,
 });
 
+const groups = [
+  { audience: "buyer", title: "International buyers" },
+  { audience: "manufacturer", title: "Egyptian manufacturers" },
+  { audience: "shared", title: "Working with STANDARDS" },
+] as const;
+
 function Faq() {
   return (
     <>
       <PageHero
         eyebrow="FAQ"
-        title="Frequently asked questions."
-        intro="Products, sourcing and international trade — the essentials, answered clearly."
+        title="Frequently asked questions"
+        intro="Find answers about sourcing from Egypt, developing exports and working with STANDARDS."
       />
       <section className="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
         <aside className="lg:col-span-3">
-          <p className="eyebrow">Trade essentials</p>
-          <h2 className="mt-4 font-serif text-2xl font-medium text-navy">
-            From first inquiry to coordination.
-          </h2>
+          <nav aria-label="FAQ topics">
+            <ul className="space-y-3">
+              {groups.map((group) => (
+                <li key={group.audience}>
+                  <Link
+                    to="/faq"
+                    hash={group.audience}
+                    className="font-semibold text-navy hover:text-primary"
+                  >
+                    {group.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <Link
             to="/industries"
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
           >
-            Explore our products <ArrowUpRight className="size-4" />
+            Explore focus sectors <ArrowUpRight className="size-4" />
           </Link>
         </aside>
-        <div className="min-w-0 lg:col-span-9">
-          <FaqAnswers />
+        <div className="min-w-0 space-y-10 lg:col-span-9">
+          {groups.map((group) => (
+            <section key={group.audience} id={group.audience} className="scroll-mt-24">
+              <h2 className="mb-4 font-serif text-2xl font-medium text-navy">{group.title}</h2>
+              <FaqAnswers audience={group.audience} />
+            </section>
+          ))}
         </div>
       </section>
     </>

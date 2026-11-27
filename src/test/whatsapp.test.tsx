@@ -9,7 +9,8 @@ describe("WhatsApp Business contact", () => {
   it.each([
     [undefined, "trade inquiry"],
     ["buyer", "product sourcing"],
-    ["partner", "manufacturing or export partnership"],
+    ["export", "I manufacture in Egypt"],
+    ["partner", "I manufacture in Egypt"],
   ] as const)("opens the supplied international number for %s", (journey, message) => {
     const url = new URL(getWhatsAppLink(journey));
     expect(url.origin).toBe("https://wa.me");

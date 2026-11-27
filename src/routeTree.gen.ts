@@ -13,14 +13,20 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreditsRouteImport } from './routes/credits'
+import { Route as ExportDevelopmentServicesRouteImport } from './routes/export-development-services'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HowWeWorkRouteImport } from './routes/how-we-work'
 import { Route as IndustriesRouteImport } from './routes/industries'
+import { Route as InternationalBuyerServicesRouteImport } from './routes/international-buyer-services'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SubmitASourcingRequestRouteImport } from './routes/submit-a-sourcing-request'
+import { Route as SubmitYourProductRouteImport } from './routes/submit-your-product'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ExportDevelopmentServicesServiceIdRouteImport } from './routes/export-development-services_.$serviceId'
+import { Route as InternationalBuyerServicesServiceIdRouteImport } from './routes/international-buyer-services_.$serviceId'
 import { Route as ServicesServiceIdRouteImport } from './routes/services_.$serviceId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +49,12 @@ const CreditsRoute = CreditsRouteImport.update({
   path: '/credits',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExportDevelopmentServicesRoute =
+  ExportDevelopmentServicesRouteImport.update({
+    id: '/export-development-services',
+    path: '/export-development-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -58,6 +70,12 @@ const IndustriesRoute = IndustriesRouteImport.update({
   path: '/industries',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InternationalBuyerServicesRoute =
+  InternationalBuyerServicesRouteImport.update({
+    id: '/international-buyer-services',
+    path: '/international-buyer-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -78,11 +96,33 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubmitASourcingRequestRoute = SubmitASourcingRequestRouteImport.update({
+  id: '/submit-a-sourcing-request',
+  path: '/submit-a-sourcing-request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmitYourProductRoute = SubmitYourProductRouteImport.update({
+  id: '/submit-your-product',
+  path: '/submit-your-product',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExportDevelopmentServicesServiceIdRoute =
+  ExportDevelopmentServicesServiceIdRouteImport.update({
+    id: '/export-development-services_/$serviceId',
+    path: '/export-development-services/$serviceId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InternationalBuyerServicesServiceIdRoute =
+  InternationalBuyerServicesServiceIdRouteImport.update({
+    id: '/international-buyer-services_/$serviceId',
+    path: '/international-buyer-services/$serviceId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesServiceIdRoute = ServicesServiceIdRouteImport.update({
   id: '/services_/$serviceId',
   path: '/services/$serviceId',
@@ -94,14 +134,20 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/credits': typeof CreditsRoute
+  '/export-development-services': typeof ExportDevelopmentServicesRoute
   '/faq': typeof FaqRoute
   '/how-we-work': typeof HowWeWorkRoute
   '/industries': typeof IndustriesRoute
+  '/international-buyer-services': typeof InternationalBuyerServicesRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/submit-a-sourcing-request': typeof SubmitASourcingRequestRoute
+  '/submit-your-product': typeof SubmitYourProductRoute
   '/terms': typeof TermsRoute
+  '/export-development-services/$serviceId': typeof ExportDevelopmentServicesServiceIdRoute
+  '/international-buyer-services/$serviceId': typeof InternationalBuyerServicesServiceIdRoute
   '/services/$serviceId': typeof ServicesServiceIdRoute
 }
 export interface FileRoutesByTo {
@@ -109,14 +155,20 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/credits': typeof CreditsRoute
+  '/export-development-services': typeof ExportDevelopmentServicesRoute
   '/faq': typeof FaqRoute
   '/how-we-work': typeof HowWeWorkRoute
   '/industries': typeof IndustriesRoute
+  '/international-buyer-services': typeof InternationalBuyerServicesRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/submit-a-sourcing-request': typeof SubmitASourcingRequestRoute
+  '/submit-your-product': typeof SubmitYourProductRoute
   '/terms': typeof TermsRoute
+  '/export-development-services/$serviceId': typeof ExportDevelopmentServicesServiceIdRoute
+  '/international-buyer-services/$serviceId': typeof InternationalBuyerServicesServiceIdRoute
   '/services/$serviceId': typeof ServicesServiceIdRoute
 }
 export interface FileRoutesById {
@@ -125,14 +177,20 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/credits': typeof CreditsRoute
+  '/export-development-services': typeof ExportDevelopmentServicesRoute
   '/faq': typeof FaqRoute
   '/how-we-work': typeof HowWeWorkRoute
   '/industries': typeof IndustriesRoute
+  '/international-buyer-services': typeof InternationalBuyerServicesRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/submit-a-sourcing-request': typeof SubmitASourcingRequestRoute
+  '/submit-your-product': typeof SubmitYourProductRoute
   '/terms': typeof TermsRoute
+  '/export-development-services_/$serviceId': typeof ExportDevelopmentServicesServiceIdRoute
+  '/international-buyer-services_/$serviceId': typeof InternationalBuyerServicesServiceIdRoute
   '/services_/$serviceId': typeof ServicesServiceIdRoute
 }
 export interface FileRouteTypes {
@@ -142,14 +200,20 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/credits'
+    | '/export-development-services'
     | '/faq'
     | '/how-we-work'
     | '/industries'
+    | '/international-buyer-services'
     | '/privacy'
     | '/robots.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/submit-a-sourcing-request'
+    | '/submit-your-product'
     | '/terms'
+    | '/export-development-services/$serviceId'
+    | '/international-buyer-services/$serviceId'
     | '/services/$serviceId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -157,14 +221,20 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/credits'
+    | '/export-development-services'
     | '/faq'
     | '/how-we-work'
     | '/industries'
+    | '/international-buyer-services'
     | '/privacy'
     | '/robots.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/submit-a-sourcing-request'
+    | '/submit-your-product'
     | '/terms'
+    | '/export-development-services/$serviceId'
+    | '/international-buyer-services/$serviceId'
     | '/services/$serviceId'
   id:
     | '__root__'
@@ -172,14 +242,20 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/credits'
+    | '/export-development-services'
     | '/faq'
     | '/how-we-work'
     | '/industries'
+    | '/international-buyer-services'
     | '/privacy'
     | '/robots.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/submit-a-sourcing-request'
+    | '/submit-your-product'
     | '/terms'
+    | '/export-development-services_/$serviceId'
+    | '/international-buyer-services_/$serviceId'
     | '/services_/$serviceId'
   fileRoutesById: FileRoutesById
 }
@@ -188,14 +264,20 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   CreditsRoute: typeof CreditsRoute
+  ExportDevelopmentServicesRoute: typeof ExportDevelopmentServicesRoute
   FaqRoute: typeof FaqRoute
   HowWeWorkRoute: typeof HowWeWorkRoute
   IndustriesRoute: typeof IndustriesRoute
+  InternationalBuyerServicesRoute: typeof InternationalBuyerServicesRoute
   PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SubmitASourcingRequestRoute: typeof SubmitASourcingRequestRoute
+  SubmitYourProductRoute: typeof SubmitYourProductRoute
   TermsRoute: typeof TermsRoute
+  ExportDevelopmentServicesServiceIdRoute: typeof ExportDevelopmentServicesServiceIdRoute
+  InternationalBuyerServicesServiceIdRoute: typeof InternationalBuyerServicesServiceIdRoute
   ServicesServiceIdRoute: typeof ServicesServiceIdRoute
 }
 
@@ -229,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CreditsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/export-development-services': {
+      id: '/export-development-services'
+      path: '/export-development-services'
+      fullPath: '/export-development-services'
+      preLoaderRoute: typeof ExportDevelopmentServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -248,6 +337,13 @@ declare module '@tanstack/react-router' {
       path: '/industries'
       fullPath: '/industries'
       preLoaderRoute: typeof IndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/international-buyer-services': {
+      id: '/international-buyer-services'
+      path: '/international-buyer-services'
+      fullPath: '/international-buyer-services'
+      preLoaderRoute: typeof InternationalBuyerServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -278,11 +374,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/submit-a-sourcing-request': {
+      id: '/submit-a-sourcing-request'
+      path: '/submit-a-sourcing-request'
+      fullPath: '/submit-a-sourcing-request'
+      preLoaderRoute: typeof SubmitASourcingRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submit-your-product': {
+      id: '/submit-your-product'
+      path: '/submit-your-product'
+      fullPath: '/submit-your-product'
+      preLoaderRoute: typeof SubmitYourProductRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/export-development-services_/$serviceId': {
+      id: '/export-development-services_/$serviceId'
+      path: '/export-development-services/$serviceId'
+      fullPath: '/export-development-services/$serviceId'
+      preLoaderRoute: typeof ExportDevelopmentServicesServiceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/international-buyer-services_/$serviceId': {
+      id: '/international-buyer-services_/$serviceId'
+      path: '/international-buyer-services/$serviceId'
+      fullPath: '/international-buyer-services/$serviceId'
+      preLoaderRoute: typeof InternationalBuyerServicesServiceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services_/$serviceId': {
@@ -300,14 +424,22 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   CreditsRoute: CreditsRoute,
+  ExportDevelopmentServicesRoute: ExportDevelopmentServicesRoute,
   FaqRoute: FaqRoute,
   HowWeWorkRoute: HowWeWorkRoute,
   IndustriesRoute: IndustriesRoute,
+  InternationalBuyerServicesRoute: InternationalBuyerServicesRoute,
   PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SubmitASourcingRequestRoute: SubmitASourcingRequestRoute,
+  SubmitYourProductRoute: SubmitYourProductRoute,
   TermsRoute: TermsRoute,
+  ExportDevelopmentServicesServiceIdRoute:
+    ExportDevelopmentServicesServiceIdRoute,
+  InternationalBuyerServicesServiceIdRoute:
+    InternationalBuyerServicesServiceIdRoute,
   ServicesServiceIdRoute: ServicesServiceIdRoute,
 }
 export const routeTree = rootRouteImport

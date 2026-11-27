@@ -16,7 +16,7 @@ export const termsOfUse: LegalDocument = {
     {
       title: "About these terms",
       paragraphs: [
-        "These terms govern use of the Standards for International Trade website. Standards is based in Cairo, Egypt. They describe website use; any purchase, supply, sourcing mandate, agency arrangement or other commercial engagement requires a separate agreement between the relevant parties.",
+        "These terms govern use of the STANDARDS INTERNATIONAL website. Standards is based in Cairo, Egypt. They describe website use; any purchase, supply, sourcing mandate, agency arrangement or other commercial engagement requires a separate agreement between the relevant parties.",
         `For questions about these terms, contact ${companyContact.generalEmail}. If you do not agree with these terms, do not use the website or its agent tools. Mandatory legal rights continue to apply.`,
       ],
     },
@@ -24,7 +24,7 @@ export const termsOfUse: LegalDocument = {
       title: "Information, inquiries and commercial agreements",
       paragraphs: [
         "Website content describes potential services and areas of focus. It is not a binding quotation, offer to supply, guarantee of availability, or acceptance of an order. Prices, specifications, minimum quantities, lead times, quality requirements, inspection arrangements, Incoterms, payment terms and responsibilities must be confirmed in writing for each engagement.",
-        "Sending an inquiry, using a checklist, or asking an agent tool a question does not establish an agency, partnership or contractual relationship, reserve goods, or authorize anyone to incur costs on your behalf. Online inquiry checklists currently do not send or upload information. Use the published sales email or WhatsApp contact to reach the business.",
+        "Sending an inquiry, using a checklist, or asking an agent tool a question does not establish an agency, partnership or contractual relationship, reserve goods, or authorize anyone to incur costs on your behalf. Online inquiry checklists currently do not send or upload information. Use the published buyer or manufacturer email or WhatsApp contact to reach the business.",
         "Do not rely on website information as legal, customs, tax, financial, engineering or product-safety advice. Obtain qualified advice and verify requirements for the product, destination and transaction.",
       ],
     },
@@ -76,7 +76,7 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "Who to contact",
       paragraphs: [
-        `This notice concerns the Standards for International Trade website and business inquiries. The published business location is ${companyContact.location}. Contact ${companyContact.generalEmail} for privacy questions or requests concerning personal information.`,
+        `This notice concerns the STANDARDS INTERNATIONAL website and business inquiries. The published business location is ${companyContact.location}. Contact ${companyContact.generalEmail} for privacy questions or requests concerning personal information.`,
       ],
     },
     {
