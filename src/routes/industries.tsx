@@ -1,15 +1,9 @@
 import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import food from "@/assets/photo-food.jpg";
-import packaging from "@/assets/photo-packaging.jpg";
-import chemicals from "@/assets/photo-chemicals.jpg";
-import furniture from "@/assets/photo-furniture.jpg";
 import { industries, industryDescriptions, industryProducts } from "@/lib/site-content";
+import { industryPhotos } from "@/lib/industry-photos";
 import { sectorKey } from "@/lib/inquiry-preparation";
 import { CtaBand } from "@/components/site/SiteChrome";
-
-// Same order as `industries` in site-content.ts
-const photos = [packaging, chemicals, null, food, furniture];
 
 export const Route = createFileRoute("/industries")({
   head: () => ({
@@ -60,19 +54,17 @@ function Industries() {
             id={`sector-${i + 1}`}
             className="grid scroll-mt-24 items-center gap-6 py-10 md:grid-cols-2 md:gap-10"
           >
-            {photos[i] && (
-              <div className={`overflow-hidden bg-muted ${i % 2 ? "md:order-2" : ""}`}>
-                <img
-                  src={photos[i] ?? undefined}
-                  alt=""
-                  width={960}
-                  height={640}
-                  loading={i < 1 ? "eager" : "lazy"}
-                  className="aspect-[3/2] w-full object-cover"
-                />
-              </div>
-            )}
-            <div className={photos[i] ? undefined : "md:col-span-2"}>
+            <div className={`overflow-hidden bg-muted ${i % 2 ? "md:order-2" : ""}`}>
+              <img
+                src={industryPhotos[name]}
+                alt=""
+                width={960}
+                height={640}
+                loading={i < 1 ? "eager" : "lazy"}
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </div>
+            <div>
               <span className="font-display text-xs font-bold text-primary">
                 {String(i + 1).padStart(2, "0")}
               </span>

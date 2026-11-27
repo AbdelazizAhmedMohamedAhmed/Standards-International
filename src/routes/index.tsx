@@ -2,15 +2,12 @@ import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import heroPoster from "@/assets/video-port-day-poster.jpg";
-import pPack from "@/assets/photo-packaging.jpg";
-import pChem from "@/assets/photo-chemicals.jpg";
-import pFood from "@/assets/photo-food.jpg";
-import pFurn from "@/assets/photo-furniture.jpg";
 import meeting from "@/assets/real-meeting.jpg";
 import ship from "@/assets/real-ship.jpg";
 import factory from "@/assets/real-inspection.jpg";
 import handshake from "@/assets/real-handshake.jpg";
 import { industries } from "@/lib/site-content";
+import { industryPhotos } from "@/lib/industry-photos";
 import { CtaBand } from "@/components/site/SiteChrome";
 
 const title = "International Sourcing & Export Development | STANDARDS INTERNATIONAL";
@@ -74,9 +71,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-// Same order as `industries` in site-content.
-const sectorPhotos = [pPack, pChem, null, pFood, pFurn];
 
 const reasons = [
   {
@@ -198,21 +192,14 @@ function Index() {
                   hash={`sector-${i + 1}`}
                   className="group block overflow-hidden"
                 >
-                  {sectorPhotos[i] ? (
-                    <img
-                      src={sectorPhotos[i]}
-                      alt=""
-                      loading="lazy"
-                      width={960}
-                      height={640}
-                      className="aspect-[3/2] w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="aspect-[3/2] border-b border-navy-foreground/10 bg-gradient-to-br from-navy to-primary/30"
-                    />
-                  )}
+                  <img
+                    src={industryPhotos[name]}
+                    alt=""
+                    loading="lazy"
+                    width={960}
+                    height={640}
+                    className="aspect-[3/2] w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
+                  />
                   <span className="block p-5 font-display font-semibold">{name}</span>
                 </Link>
               </li>

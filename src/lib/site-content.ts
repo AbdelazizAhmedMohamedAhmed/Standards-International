@@ -318,6 +318,12 @@ export const mediaCredits = [
     url: "https://commons.wikimedia.org/wiki/File:2021-12-10_-_Visita_a_las_instalaciones_de_la_bodega_%E2%80%98Jes%C3%BAs_del_Perd%C3%B3n%E2%80%99_-_51737878759.jpg",
   },
   {
+    item: "Building Materials — marble, limestone and masonry",
+    author: "AI-generated for STANDARDS",
+    license: "Illustrative image",
+    url: "/images/building-materials-stone.webp",
+  },
+  {
     item: "Packaging, chemicals, food and furniture photos",
     author: "Openverse (StockSnap / rawpixel)",
     license: "CC0",
