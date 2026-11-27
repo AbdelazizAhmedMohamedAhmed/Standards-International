@@ -1,5 +1,6 @@
 import {
   companyContact,
+  buildingMaterialsImage,
   mediaCredits,
   faqs,
   industries,
@@ -10,9 +11,9 @@ import {
   SITE_URL,
 } from "./site-content";
 import { privacyPolicy, termsOfUse, type LegalDocument } from "./legal-content";
-import { divisions } from "./division-content";
+import { divisions, exportLeadStages } from "./division-content";
 import { getWhatsAppLink } from "./whatsapp";
-import { intake as intakeOptionsByDivision } from "./inquiry-preparation";
+import { intake as intakeOptionsByDivision, sectorKey } from "./inquiry-preparation";
 
 // Add only verified business-owned profile URLs. A personal GitHub account is not
 // evidence of an official business profile; an empty list is deliberately omitted.
@@ -55,16 +56,20 @@ const divisionPages = divisions.flatMap((division): PublicPage[] => {
     .map((service) => {
       const heading = service.detail
         ? `[${service.title}](${SITE_URL}${path}/${service.slug})`
-        : service.title;
+        : `[${service.title}](${SITE_URL}${path}#${service.slug})`;
       return `### ${heading}\n\n${service.description}\n\n${bullets(service.scope)}\n\nDeliverable: ${service.deliverable}\n\nLimitations: ${service.limitation}\n\n**${service.faq.question}** ${service.faq.answer}\n\n${intake(service.intent)}`;
     })
     .join("\n\n");
+  const leadReporting =
+    division.id === "export"
+      ? `\n\n## How we report buyer progress\n\n${bullets(exportLeadStages.map((stage) => `${stage.title}: ${stage.description}`))}`
+      : "";
   return [
     {
       path,
       title: division.title,
       description: division.description,
-      body: `## Who it is for\n\n${bullets(division.audiences)}\n\n## Services\n\n${portfolio}\n\n## How it works\n\n${divisionJourney(division)}\n\n${intakeOptions}\n\n${inquiryStatus}`,
+      body: `## Who it is for\n\n${bullets(division.audiences)}\n\n## Services\n\n${portfolio}${leadReporting}\n\n## How it works\n\n${divisionJourney(division)}\n\n${intakeOptions}\n\n${inquiryStatus}`,
     },
     {
       path: division.intakePath,
@@ -111,7 +116,7 @@ export const publicPages: PublicPage[] = [
     body: industries
       .map(
         (industry, i) =>
-          `## ${industry}\n\n${industryDescriptions[i]}\n\n${bullets((industryProducts[i] ?? []).map((product) => `${product.name}: ${product.body}`))}`,
+          `## ${industry}\n\n${industryDescriptions[i]}\n\n${bullets((industryProducts[i] ?? []).map((product) => `${product.name}: ${product.body}`))}\n\n[Start a sourcing request](${SITE_URL}/submit-a-sourcing-request?sector=${sectorKey(industry)}&intent=sourcing) · [Submit your product](${SITE_URL}/submit-your-product?sector=${sectorKey(industry)}&intent=product)`,
       )
       .join("\n\n"),
   },
@@ -175,11 +180,19 @@ const escapeXml = (value: string) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 export function sitemapXml(): string {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicPages.map((page) => `  <url><loc>${escapeXml(canonicalPageUrl(page.path))}</loc></url>`).join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${publicPages
+    .map((page) => {
+      const image =
+        page.path === "/industries"
+          ? `<image:image><image:loc>${escapeXml(SITE_URL + buildingMaterialsImage)}</image:loc></image:image>`
+          : "";
+      return `  <url><loc>${escapeXml(canonicalPageUrl(page.path))}</loc>${image}</url>`;
+    })
+    .join("\n")}\n</urlset>\n`;
 }
 
 export function llmsText(): string {
-  return `# ${publicBrandName}\n\n> ${publicPositioning} Based in ${companyContact.location}.\n\n${inquiryStatus}\n\n## Public pages\n\n${publicPages.map((page) => `- [${page.title}](${canonicalPageUrl(page.path)}): ${page.description}`).join("\n")}\n\n## Machine-readable access\n\n- [Sitemap](${SITE_URL}/sitemap.xml)\n- [Crawl and content-use policy](${SITE_URL}/robots.txt)\n- [Homepage Markdown](${SITE_URL}/index.md)\n- [MCP server card](${SITE_URL}/mcp/server-card)\n\nEvery listed page also supports an explicit .md representation or an Accept: text/markdown request. Public MCP and WebMCP tools return only public business information. They cannot send inquiries, place orders or read private visitor data.\n\n## Contact\n\n${contact}\n\n## Content use\n\nContent-Signal: search=yes, ai-train=no. Third-party media keep their own licenses. Official external social/directory profiles have not been supplied; none are asserted.\n`;
+  return `# ${publicBrandName}\n\n> ${publicPositioning} Based in ${companyContact.location}.\n\n${inquiryStatus}\n\n## Public pages\n\n${publicPages.map((page) => `- [${page.title}](${canonicalPageUrl(page.path)}): ${page.description} [Markdown](${SITE_URL}${markdownPath(page.path)}).`).join("\n")}\n\n## Machine-readable access\n\n- [Sitemap](${SITE_URL}/sitemap.xml)\n- [Crawl and content-use policy](${SITE_URL}/robots.txt)\n- [Homepage Markdown](${SITE_URL}/index.md)\n- [MCP server card](${SITE_URL}/mcp/server-card)\n\nEvery listed page also supports an explicit .md representation or an Accept: text/markdown request. Public MCP and WebMCP tools return only public business information. They cannot send inquiries, place orders or read private visitor data.\n\n## Contact\n\n${contact}\n\n## Content use\n\nContent-Signal: search=yes, ai-train=no. Third-party media keep their own licenses. Official external social/directory profiles have not been supplied; none are asserted.\n`;
 }
 
 export function organizationSchema() {

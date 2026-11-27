@@ -41,3 +41,7 @@ redirect www to the apex after inspecting its current use.
 The contact form currently validates inputs but **does not send inquiries**.
 No external media account is required. The services overview video and its
 poster are bundled under public/videos; the homepage uses a local still image.
+
+## Verify browser protection
+
+Check the HTML response for a Content Security Policy with a fresh script nonce on each request, along with the transport security, permissions and framing headers. Preserve the application CSP if the host adds its own policy. Verify desktop navigation, mobile menus, FAQ expansion and local inquiry drafts in a browser. HTML is served with private, no-store caching so a CDN does not reuse nonce-bearing documents.

@@ -4,6 +4,8 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handleAgentRequest, withAgentLinks } from "./lib/agent-http.server";
 
+import { withResponseNonce, withSecurityHeaders } from "./lib/response-security.server";
+
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
@@ -45,23 +47,29 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+async function handleRequest(request: Request, env: unknown, ctx: unknown): Promise<Response> {
+  try {
+    const agentResponse = await handleAgentRequest(request);
+    if (agentResponse) return agentResponse;
+    const handler = await getServerEntry();
+    const response = await handler.fetch(request, env, ctx);
+    return withAgentLinks(
+      await normalizeCatastrophicSsrResponse(response),
+      new URL(request.url).pathname,
+    );
+  } catch (error) {
+    console.error(error);
+    return new Response(renderErrorPage(), {
+      status: 500,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
+}
+
 export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
-    try {
-      const agentResponse = await handleAgentRequest(request);
-      if (agentResponse) return agentResponse;
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return withAgentLinks(
-        await normalizeCatastrophicSsrResponse(response),
-        new URL(request.url).pathname,
-      );
-    } catch (error) {
-      console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
-    }
+  fetch(request: Request, env: unknown, ctx: unknown) {
+    return withResponseNonce(async (nonce) => {
+      return withSecurityHeaders(await handleRequest(request, env, ctx), nonce);
+    });
   },
 };

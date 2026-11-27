@@ -268,6 +268,8 @@ export const industryProducts = [
 ] as const;
 
 // Real photo and video sources. Keep in sync when media changes.
+export const buildingMaterialsImage = "/images/building-materials-range.webp";
+
 export const mediaCredits = [
   {
     item: "Home banner still — frame from the Port of Cork container-terminal video",
@@ -321,7 +323,7 @@ export const mediaCredits = [
     item: "Building Materials — cement and aggregates, steel and rebar, tiles and ceramics, marble and natural stone",
     author: "AI-generated for STANDARDS",
     license: "Illustrative image",
-    url: "/images/building-materials-range.webp",
+    url: buildingMaterialsImage,
   },
   {
     item: "Packaging, chemicals, food and furniture photos",

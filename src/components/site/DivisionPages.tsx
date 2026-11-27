@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/SiteChrome";
-import type { Division, DivisionService } from "@/lib/division-content";
+import { exportLeadStages, type Division, type DivisionService } from "@/lib/division-content";
 
 const textLink =
   "inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline";
@@ -148,31 +148,12 @@ export function DivisionHub({ division }: { division: Division }) {
         <section className="container-x pb-16">
           <h2 className="font-serif text-3xl text-navy">How we report buyer progress</h2>
           <dl className="mt-5 grid gap-5 md:grid-cols-2">
-            <div>
-              <dt className="font-semibold text-navy">Identified prospect</dt>
-              <dd className="text-muted-foreground">
-                Research suggests a product and purchasing fit.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-navy">Qualified lead</dt>
-              <dd className="text-muted-foreground">
-                Documented fit and buying interest meet the agreed criteria.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-navy">Active inquiry</dt>
-              <dd className="text-muted-foreground">
-                The buyer requests a specific response, such as a quotation or sample.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-navy">Confirmed commercial opportunity</dt>
-              <dd className="text-muted-foreground">
-                Both parties validate a requirement and agree on a next step. Accepted purchase
-                orders are tracked separately.
-              </dd>
-            </div>
+            {exportLeadStages.map((stage) => (
+              <div key={stage.title}>
+                <dt className="font-semibold text-navy">{stage.title}</dt>
+                <dd className="text-muted-foreground">{stage.description}</dd>
+              </div>
+            ))}
           </dl>
         </section>
       )}

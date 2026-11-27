@@ -18,6 +18,31 @@ export function divisionHead(title: string, description: string, path: string) {
   };
 }
 
+export function divisionHubHead(division: Division) {
+  const path = `/${division.slug}`;
+  const hub = SITE_URL + path;
+  return {
+    ...divisionHead(division.title, division.description, path),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: division.title,
+          url: hub,
+          itemListElement: division.services.map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: service.title,
+            url: service.detail ? `${hub}/${service.slug}` : `${hub}#${service.slug}`,
+          })),
+        }),
+      },
+    ],
+  };
+}
+
 export function serviceHead(division: Division, service?: DivisionService) {
   if (!service) {
     return {

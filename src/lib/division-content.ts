@@ -25,6 +25,23 @@ export type Division = {
   ctas: { label: string; intent: string }[];
 };
 
+export const exportLeadStages = [
+  { title: "Identified prospect", description: "Research suggests a product and purchasing fit." },
+  {
+    title: "Qualified lead",
+    description: "Documented fit and buying interest meet the agreed criteria.",
+  },
+  {
+    title: "Active inquiry",
+    description: "The buyer requests a specific response, such as a quotation or sample.",
+  },
+  {
+    title: "Confirmed commercial opportunity",
+    description:
+      "Both parties validate a requirement and agree on a next step. Accepted purchase orders are tracked separately.",
+  },
+];
+
 export const divisions: Division[] = [
   {
     id: "buyer",

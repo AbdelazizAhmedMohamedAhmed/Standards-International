@@ -47,6 +47,15 @@ describe("Public crawler resources", () => {
       ]),
     );
     expect(urls.some((url) => url?.startsWith(`${SITE_URL}/services/`))).toBe(false);
+    const industriesEntry = [...xml.getElementsByTagName("url")].find(
+      (url) => url.firstElementChild?.textContent === `${SITE_URL}/industries`,
+    );
+    expect(
+      industriesEntry?.getElementsByTagNameNS(
+        "http://www.google.com/schemas/sitemap-image/1.1",
+        "loc",
+      )[0]?.textContent,
+    ).toBe(`${SITE_URL}/images/building-materials-range.webp`);
   });
 
   it("redirects old Markdown without advertising the aliases", async () => {
@@ -80,6 +89,17 @@ describe("Public crawler resources", () => {
     expect(exportOverview).toContain("/submit-your-product?intent=find-buyers");
     expect(await (await get("/credits.md"))!.text()).toContain("\n\nAuthor:");
     expect(await get("/unknown.md")).toBeNull();
+  });
+
+  it("redirects trailing slashes before negotiating a public representation", async () => {
+    const headers = { Accept: "text/markdown" };
+    const response = (await get("/industries/?ref=example", { headers }))!;
+    expect(response.status).toBe(308);
+    expect(response.headers.get("Location")).toBe("/industries?ref=example");
+    expect(
+      (await get("/industries?ref=example", { headers }))?.headers.get("Content-Type"),
+    ).toContain("text/markdown");
+    expect((await get("/industries.md/"))?.headers.get("Location")).toBe("/industries.md");
   });
 
   it("keeps ordinary browser HTML and adds discovery/cache-variant headers", async () => {
@@ -129,6 +149,7 @@ describe("Markdown negotiation", () => {
     ["text/html", false],
     ["text/markdown", true],
     ["TEXT/MARKDOWN; charset=utf-8", true],
+    ["text/markdown ; q=1, text/html;q=0.5", true],
     ["text/markdown;q=0", false],
     ["text/markdown;q=0, */*;q=1", false],
     ["text/markdown;q=0.5,text/html;q=1", false],

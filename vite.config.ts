@@ -17,7 +17,7 @@ export default defineConfig(({ command }) => ({
                 headers: {
                   "x-content-type-options": "nosniff",
                   "referrer-policy": "strict-origin-when-cross-origin",
-                  "x-frame-options": "SAMEORIGIN",
+                  "x-frame-options": "DENY",
                 },
               },
             },

@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site-content";
+import { buildingMaterialsImage, SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { industries, industryDescriptions, industryProducts } from "@/lib/site-content";
 import { industryPhotos } from "@/lib/industry-photos";
@@ -20,6 +20,12 @@ export const Route = createFileRoute("/industries")({
         content:
           "Packaging materials, chemicals, building materials, food and beverages, and furniture.",
       },
+      { property: "og:image", content: SITE_URL + buildingMaterialsImage },
+      { property: "og:image:alt", content: "Building materials staged for shipment" },
+      { property: "og:image:width", content: "960" },
+      { property: "og:image:height", content: "640" },
+      { name: "twitter:image", content: SITE_URL + buildingMaterialsImage },
+      { name: "twitter:image:alt", content: "Building materials staged for shipment" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE_URL}/industries` },

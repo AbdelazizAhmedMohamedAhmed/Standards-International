@@ -11,12 +11,26 @@ import {
 } from "./public-site";
 import { handlePublicMcp, mcpServerCard, publicAiCatalog } from "./public-mcp.server";
 
+const reserved = [
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/.well-known/mcp/server-card.json",
+  "/mcp/server-card",
+  "/.well-known/ai-catalog.json",
+];
+
+function publicHtmlPath(path: string): string {
+  return path === "/index.md" ? "/" : path.endsWith(".md") ? path.slice(0, -3) : path;
+}
+
 function acceptQuality(accept: string, type: string): number {
   const [major] = type.split("/");
   let result = 0;
   let specificity = -1;
   for (const range of accept.toLowerCase().split(",")) {
-    const [media = "", ...parameters] = range.trim().split(";");
+    const [rawMedia = "", ...parameters] = range.split(";");
+    const media = rawMedia.trim();
     const rank = media === type ? 2 : media === `${major}/*` ? 1 : media === "*/*" ? 0 : -1;
     if (rank < 0) continue;
     const qValue = parameters.map((value) => value.trim()).find((value) => value.startsWith("q="));
@@ -33,7 +47,9 @@ function acceptQuality(accept: string, type: string): number {
 export function prefersMarkdown(accept: string | null): boolean {
   if (
     !accept ||
-    !accept.split(",").some((range) => range.trim().toLowerCase().split(";")[0] === "text/markdown")
+    !accept
+      .split(",")
+      .some((range) => range.toLowerCase().split(";")[0]?.trim() === "text/markdown")
   )
     return false;
   const markdown = acceptQuality(accept, "text/markdown");
@@ -105,16 +121,16 @@ export async function handleAgentRequest(request: Request): Promise<Response | n
       headers: { Location: markdownPath(destinationPath) },
     });
   }
-  const reserved = [
-    "/robots.txt",
-    "/sitemap.xml",
-    "/llms.txt",
-    "/.well-known/mcp/server-card.json",
-    "/mcp/server-card",
-    "/.well-known/ai-catalog.json",
-  ];
-  const pagePath = path === "/index.md" ? "/" : path.endsWith(".md") ? path.slice(0, -3) : path;
-  const page = findPublicPage(pagePath);
+  const normalizedPath = path.replace(/\/+$/, "") || "/";
+  const page = findPublicPage(publicHtmlPath(normalizedPath));
+  if (path !== normalizedPath && (page || reserved.includes(normalizedPath))) {
+    if (request.method !== "GET" && request.method !== "HEAD")
+      return new Response("Method not allowed.", { status: 405, headers: { Allow: "GET, HEAD" } });
+    return new Response(null, {
+      status: 308,
+      headers: { Location: normalizedPath + new URL(request.url).search },
+    });
+  }
   if (
     !reserved.includes(path) &&
     !(page && (path.endsWith(".md") || prefersMarkdown(request.headers.get("Accept"))))
