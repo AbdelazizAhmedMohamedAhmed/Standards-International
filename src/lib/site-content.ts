@@ -318,10 +318,10 @@ export const mediaCredits = [
     url: "https://commons.wikimedia.org/wiki/File:2021-12-10_-_Visita_a_las_instalaciones_de_la_bodega_%E2%80%98Jes%C3%BAs_del_Perd%C3%B3n%E2%80%99_-_51737878759.jpg",
   },
   {
-    item: "Building Materials — polished Egyptian-style marble slabs and tiles",
+    item: "Building Materials — cement and aggregates, steel and rebar, tiles and ceramics, marble and natural stone",
     author: "AI-generated for STANDARDS",
     license: "Illustrative image",
-    url: "/images/egyptian-marble-slabs.webp",
+    url: "/images/building-materials-range.webp",
   },
   {
     item: "Packaging, chemicals, food and furniture photos",

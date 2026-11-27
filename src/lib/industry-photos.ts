@@ -7,7 +7,7 @@ import type { industries } from "@/lib/site-content";
 export const industryPhotos = {
   "Packaging Materials": packaging,
   Chemicals: chemicals,
-  "Building Materials": "/images/egyptian-marble-slabs.webp",
+  "Building Materials": "/images/building-materials-range.webp",
   "Food & Beverages": food,
   Furniture: furniture,
 } satisfies Record<(typeof industries)[number], string>;

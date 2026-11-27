@@ -57,7 +57,11 @@ function Industries() {
             <div className={`overflow-hidden bg-muted ${i % 2 ? "md:order-2" : ""}`}>
               <img
                 src={industryPhotos[name]}
-                alt=""
+                alt={
+                  name === "Building Materials"
+                    ? "Cement sacks, gravel, steel rebar, ceramic tiles and natural stone slabs staged for shipment"
+                    : ""
+                }
                 width={960}
                 height={640}
                 loading={i < 1 ? "eager" : "lazy"}
