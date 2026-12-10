@@ -131,14 +131,17 @@ describe("Public crawler resources", () => {
     expect((await get("/llms.txt", { method: "POST" }))!.status).toBe(405);
   });
 
-  it("publishes real business contacts without invented profiles", () => {
+  it("publishes business contacts and official social profiles", () => {
     const organization = organizationSchema();
     expect(organization["@type"]).toBe("Organization");
     expect(organization.address.addressLocality).toBe("Cairo");
     expect(organization.contactPoint.map((point) => point.email)).toContain(
       "sales@standards-intl.com",
     );
-    expect(organization).not.toHaveProperty("sameAs");
+    expect(organization.sameAs).toEqual([
+      "https://www.linkedin.com/company/standards-international/",
+      "https://www.facebook.com/share/1FHExaj67V/?mibextid=wwXIfr",
+    ]);
   });
 });
 

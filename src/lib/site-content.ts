@@ -1,3 +1,8 @@
+export const companyProfiles = [
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/standards-international/" },
+  { name: "Facebook", url: "https://www.facebook.com/share/1FHExaj67V/?mibextid=wwXIfr" },
+] as const;
+
 export const companyContact = {
   generalEmail: "info@standards-intl.com",
   salesEmail: "sales@standards-intl.com",

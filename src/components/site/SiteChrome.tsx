@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { companyContact } from "@/lib/site-content";
+import { companyContact, companyProfiles } from "@/lib/site-content";
 import { getWhatsAppLink } from "@/lib/whatsapp";
 
 const nav = [
@@ -142,6 +142,20 @@ export function Footer() {
           >
             WhatsApp: {companyContact.whatsappDisplay}
           </a>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {companyProfiles.map(({ name, url }) => (
+              <li key={name}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
           <Link
             to="/submit-a-sourcing-request"
             className="mt-4 block text-sm underline underline-offset-4"

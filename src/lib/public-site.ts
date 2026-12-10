@@ -1,5 +1,6 @@
 import {
   companyContact,
+  companyProfiles,
   buildingMaterialsImage,
   mediaCredits,
   faqs,
@@ -14,10 +15,6 @@ import { privacyPolicy, termsOfUse, type LegalDocument } from "./legal-content";
 import { divisions, exportLeadStages } from "./division-content";
 import { getWhatsAppLink } from "./whatsapp";
 import { intake as intakeOptionsByDivision, sectorKey } from "./inquiry-preparation";
-
-// Add only verified business-owned profile URLs. A personal GitHub account is not
-// evidence of an official business profile; an empty list is deliberately omitted.
-export const verifiedOrganizationProfiles: string[] = [];
 
 export const publicBrandName = "STANDARDS INTERNATIONAL";
 export const publicPositioning =
@@ -192,7 +189,7 @@ export function sitemapXml(): string {
 }
 
 export function llmsText(): string {
-  return `# ${publicBrandName}\n\n> ${publicPositioning} Based in ${companyContact.location}.\n\n${inquiryStatus}\n\n## Public pages\n\n${publicPages.map((page) => `- [${page.title}](${canonicalPageUrl(page.path)}): ${page.description} [Markdown](${SITE_URL}${markdownPath(page.path)}).`).join("\n")}\n\n## Machine-readable access\n\n- [Sitemap](${SITE_URL}/sitemap.xml)\n- [Crawl and content-use policy](${SITE_URL}/robots.txt)\n- [Homepage Markdown](${SITE_URL}/index.md)\n- [MCP server card](${SITE_URL}/mcp/server-card)\n\nEvery listed page also supports an explicit .md representation or an Accept: text/markdown request. Public MCP and WebMCP tools return only public business information. They cannot send inquiries, place orders or read private visitor data.\n\n## Contact\n\n${contact}\n\n## Content use\n\nContent-Signal: search=yes, ai-train=no. Third-party media keep their own licenses. Official external social/directory profiles have not been supplied; none are asserted.\n`;
+  return `# ${publicBrandName}\n\n> ${publicPositioning} Based in ${companyContact.location}.\n\n${inquiryStatus}\n\n## Public pages\n\n${publicPages.map((page) => `- [${page.title}](${canonicalPageUrl(page.path)}): ${page.description} [Markdown](${SITE_URL}${markdownPath(page.path)}).`).join("\n")}\n\n## Machine-readable access\n\n- [Sitemap](${SITE_URL}/sitemap.xml)\n- [Crawl and content-use policy](${SITE_URL}/robots.txt)\n- [Homepage Markdown](${SITE_URL}/index.md)\n- [MCP server card](${SITE_URL}/mcp/server-card)\n\nEvery listed page also supports an explicit .md representation or an Accept: text/markdown request. Public MCP and WebMCP tools return only public business information. They cannot send inquiries, place orders or read private visitor data.\n\n## Contact\n\n${contact}\n\n## Social profiles\n\n${bullets(companyProfiles.map(({ name, url }) => `[${name}](${url})`))}\n\n## Content use\n\nContent-Signal: search=yes, ai-train=no. Third-party media keep their own licenses.\n`;
 }
 
 export function organizationSchema() {
@@ -229,6 +226,6 @@ export function organizationSchema() {
         url: getWhatsAppLink(),
       },
     ],
-    ...(verifiedOrganizationProfiles.length ? { sameAs: verifiedOrganizationProfiles } : {}),
+    sameAs: companyProfiles.map(({ url }) => url),
   };
 }

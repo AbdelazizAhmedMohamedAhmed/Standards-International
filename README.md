@@ -38,7 +38,7 @@ Public crawl resources, llms.txt, Markdown variants, JSON-LD and discovery heade
 are served by the application. `/mcp` is a public read-only endpoint using the
 official MCP SDK; browser WebMCP registers where the browser supports it.
 See [AGENT-READINESS.md](AGENT-READINESS.md) for endpoints, safeguards, verification
-and the checklist. Official external profile URLs are still needed for `sameAs`.
+and the checklist. The company’s LinkedIn and Facebook links are included in `sameAs`.
 
 Website-use terms and privacy information are available at `/terms` and
 `/privacy`. Have the documents reviewed against the business's actual practices
