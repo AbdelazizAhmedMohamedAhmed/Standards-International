@@ -94,7 +94,7 @@ export function DivisionHub({ division }: { division: Division }) {
             <article
               key={service.slug}
               id={service.slug}
-              className="scroll-mt-28 border border-border p-6"
+              className="scroll-mt-28 border border-border bg-card p-5 sm:p-6"
             >
               <h3 className="font-serif text-2xl text-navy">{service.title}</h3>
               <p className="mt-3 text-muted-foreground">{service.description}</p>
@@ -157,9 +157,9 @@ export function DivisionHub({ division }: { division: Division }) {
           </dl>
         </section>
       )}
-      <section className="bg-navy py-12 text-white">
+      <section className="bg-navy py-12 text-navy-foreground">
         <div className="container-x">
-          <h2 className="font-serif text-3xl">How engagements progress</h2>
+          <h2 className="font-serif text-3xl text-navy-foreground">How engagements progress</h2>
           <ol className="mt-4 grid list-decimal gap-2 pl-5 md:grid-cols-2">
             {division.journey.map((stage) => (
               <li key={stage}>{stage}</li>

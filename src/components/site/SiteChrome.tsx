@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { companyContact, companyProfiles } from "@/lib/site-content";
 import { getWhatsAppLink } from "@/lib/whatsapp";
@@ -90,100 +90,137 @@ export function Header() {
   );
 }
 
+const serviceLinks = [
+  { to: "/services", label: "All Services" },
+  { to: "/international-buyer-services", label: "International Buyer Services" },
+  { to: "/export-development-services", label: "Export Development Services" },
+  { to: "/industries", label: "Industries" },
+] as const;
+
+const companyLinks = [
+  { to: "/about", label: "About" },
+  { to: "/how-we-work", label: "How We Work" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+const policyLinks = [
+  { to: "/terms", label: "Terms of Use" },
+  { to: "/privacy", label: "Privacy Policy" },
+  { to: "/credits", label: "Photo & video credits" },
+] as const;
+
+const footerLinkClass =
+  "text-navy-foreground/85 underline-offset-4 hover:text-navy-foreground hover:underline";
+
 export function Footer() {
   return (
-    <footer className="bg-navy text-navy-foreground">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Logo inverse />
-          <p className="mt-6 max-w-sm text-sm text-navy-foreground/70">
-            International sourcing and export development for international buyers and Egyptian
-            manufacturers.
-          </p>
+    <footer className="border-t border-gold/30 bg-navy text-navy-foreground">
+      <div className="container-x">
+        <div className="flex flex-col gap-4 border-b border-navy-foreground/15 py-8 lg:flex-row lg:items-center lg:justify-between lg:py-10">
+          <h2 className="font-serif text-2xl font-medium text-navy-foreground md:text-3xl">
+            Start a trade inquiry
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/submit-a-sourcing-request"
+              className="inline-flex min-h-11 items-center gap-2 bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-background hover:text-navy"
+            >
+              Submit a Sourcing Request <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+            <Link
+              to="/submit-your-product"
+              className="inline-flex min-h-11 items-center gap-2 border border-navy-foreground/50 px-4 py-2 text-sm font-semibold transition-colors hover:bg-background hover:text-navy"
+            >
+              Submit Your Product <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
         </div>
-        <div>
-          <p className="eyebrow !text-gold">Company</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {nav.map((n) => (
-              <li key={n.to}>
-                <Link to={n.to} className="text-navy-foreground/80 hover:text-navy-foreground">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="eyebrow !text-gold">Get in touch</p>
-          <p className="mt-4 text-sm text-navy-foreground/80">{companyContact.location}</p>
-          <a
-            href={`mailto:${companyContact.generalEmail}`}
-            className="mt-3 block break-words text-sm underline underline-offset-4"
-          >
-            {companyContact.generalEmail}
-          </a>
-          <a
-            href={`mailto:${companyContact.salesEmail}`}
-            className="mt-2 block break-words text-sm underline underline-offset-4"
-          >
-            {companyContact.salesEmail}
-          </a>
-          <a
-            href={`mailto:${companyContact.partnerEmail}`}
-            className="mt-2 block break-words text-sm underline underline-offset-4"
-          >
-            {companyContact.partnerEmail}
-          </a>
-          <a
-            href={getWhatsAppLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 block text-sm underline underline-offset-4"
-          >
-            WhatsApp: {companyContact.whatsappDisplay}
-          </a>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            {companyProfiles.map(({ name, url }) => (
-              <li key={name}>
+        <div className="grid gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.7fr_1.25fr] lg:py-14">
+          <div>
+            <Link to="/" aria-label="Standards International home">
+              <Logo inverse />
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-navy-foreground/80">
+              International sourcing and export development for international buyers and Egyptian
+              manufacturers.
+            </p>
+            <ul
+              aria-label="Social profiles"
+              className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm"
+            >
+              {companyProfiles.map(({ name, url }) => (
+                <li key={name}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 ${footerLinkClass}`}
+                  >
+                    {name} <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {[
+            { label: "Services", links: serviceLinks },
+            { label: "Company", links: companyLinks },
+          ].map(({ label, links }) => (
+            <nav key={label} aria-label={`Footer ${label.toLowerCase()}`}>
+              <h2 className="eyebrow !text-gold">{label}</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {links.map(({ to, label }) => (
+                  <li key={to}>
+                    <Link to={to} className={footerLinkClass}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div>
+            <h2 className="eyebrow !text-gold">Get in touch</h2>
+            <p className="mt-3 text-sm text-navy-foreground/85">{companyContact.location}</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {[
+                companyContact.generalEmail,
+                companyContact.salesEmail,
+                companyContact.partnerEmail,
+              ].map((email) => (
+                <li key={email}>
+                  <a href={`mailto:${email}`} className={`break-words ${footerLinkClass}`}>
+                    {email}
+                  </a>
+                </li>
+              ))}
+              <li>
                 <a
-                  href={url}
+                  href={getWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline underline-offset-4"
+                  className={footerLinkClass}
                 >
-                  {name}
+                  WhatsApp: {companyContact.whatsappDisplay}
                 </a>
               </li>
-            ))}
-          </ul>
-          <Link
-            to="/submit-a-sourcing-request"
-            className="mt-4 block text-sm underline underline-offset-4"
-          >
-            Submit a Sourcing Request
-          </Link>
-          <Link
-            to="/submit-your-product"
-            className="mt-3 block text-sm underline underline-offset-4"
-          >
-            Submit Your Product
-          </Link>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div className="border-t border-navy-foreground/10">
-        <div className="container-x pt-6 pb-20 text-xs text-navy-foreground/60">
-          © {new Date().getFullYear()} STANDARDS for International Trade ·{" "}
-          <Link to="/credits" className="underline hover:text-navy-foreground">
-            Photo & video credits
-          </Link>
-          {" · "}
-          <Link to="/terms" className="underline hover:text-navy-foreground">
-            Terms of Use
-          </Link>
-          {" · "}
-          <Link to="/privacy" className="underline hover:text-navy-foreground">
-            Privacy Policy
-          </Link>
+        <div className="flex flex-col gap-3 border-t border-navy-foreground/15 pt-5 pb-20 text-xs text-navy-foreground/75 sm:flex-row sm:flex-wrap sm:justify-between">
+          <p>© {new Date().getFullYear()} STANDARDS for International Trade</p>
+          <nav aria-label="Footer policies">
+            <ul className="flex flex-wrap gap-x-4 gap-y-2">
+              {policyLinks.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className={footerLinkClass}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>
@@ -194,45 +231,24 @@ export function PageHero({
   eyebrow,
   title,
   intro,
+  children,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
+  children?: ReactNode;
 }) {
   return (
     <section className="border-b border-border">
-      <div className="container-x py-20 md:py-28">
+      <div className="container-x py-10 sm:py-14 md:py-18">
         <p className="eyebrow fade-up">{eyebrow}</p>
         <h1 className="fade-up mt-5 max-w-4xl text-4xl font-serif font-medium tracking-tight leading-[1.05] md:text-6xl">
           {title}
         </h1>
-        <p className="fade-up mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>
-      </div>
-    </section>
-  );
-}
-
-export function CtaBand() {
-  return (
-    <section className="bg-navy text-navy-foreground">
-      <div className="container-x flex flex-col items-start justify-between gap-8 border-t border-gold/40 py-20 md:flex-row md:items-center">
-        <h2 className="max-w-2xl font-serif text-3xl font-medium tracking-tight text-navy-foreground md:text-5xl">
-          Source from Egypt or develop your exports
-        </h2>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            to="/submit-a-sourcing-request"
-            className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-background hover:text-navy"
-          >
-            Submit a Sourcing Request
-          </Link>
-          <Link
-            to="/submit-your-product"
-            className="border border-navy-foreground/60 px-5 py-3 text-sm font-semibold transition hover:bg-background hover:text-navy"
-          >
-            Submit Your Product
-          </Link>
-        </div>
+        <p className="fade-up mt-4 max-w-[65ch] text-base leading-relaxed text-muted-foreground md:text-lg">
+          {intro}
+        </p>
+        {children}
       </div>
     </section>
   );

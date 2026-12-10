@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { mediaCredits, SITE_URL } from "@/lib/site-content";
+import { PageHero } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/credits")({
   head: () => ({
@@ -26,12 +27,15 @@ export const Route = createFileRoute("/credits")({
 
 function Credits() {
   return (
-    <section className="container-x py-20">
-      <p className="eyebrow">Credits</p>
-      <h1 className="mt-4 text-4xl font-serif font-medium tracking-tight">Photo & video credits</h1>
-      <ul className="mt-10 divide-y divide-border border-y border-border">
+    <>
+      <PageHero
+        eyebrow="Website information"
+        title="Photo & video credits"
+        intro="Sources and licenses for the photographs and videos used on the STANDARDS website."
+      />
+      <ul className="container-x my-8 divide-y divide-border sm:my-12">
         {mediaCredits.map((c) => (
-          <li key={c.item} className="grid gap-1 py-4 md:grid-cols-3">
+          <li key={c.item} className="grid gap-1 py-4 md:grid-cols-[1fr_1.1fr_auto] md:gap-6">
             <span className="font-semibold">{c.item}</span>
             <span className="text-muted-foreground">
               {c.author} · {c.license}
@@ -40,13 +44,14 @@ function Credits() {
               href={c.url}
               target="_blank"
               rel="noreferrer"
-              className="text-primary underline md:text-right"
+              aria-label={`Source for ${c.item} (opens in a new tab)`}
+              className="text-primary underline underline-offset-4 md:text-right"
             >
               Source
             </a>
           </li>
         ))}
       </ul>
-    </section>
+    </>
   );
 }

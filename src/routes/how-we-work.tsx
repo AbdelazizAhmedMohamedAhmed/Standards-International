@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import factory from "@/assets/real-inspection.jpg";
 import handshake from "@/assets/real-handshake.jpg";
 import { divisionJourneys, tradePreparation } from "@/lib/site-content";
-import { CtaBand } from "@/components/site/SiteChrome";
+import { PageHero } from "@/components/site/SiteChrome";
 import { FaqAnswers } from "@/components/site/FaqAnswers";
 
 export const Route = createFileRoute("/how-we-work")({
@@ -33,31 +33,27 @@ export const Route = createFileRoute("/how-we-work")({
 function HowWeWork() {
   return (
     <>
-      <section className="border-b border-border">
-        <div className="container-x py-12 md:py-16">
-          <p className="eyebrow">How we work</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-tight text-navy md:text-5xl">
-            How sourcing and export projects work
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            Follow the stages for your division to see what we prepare, when you make decisions and
-            how we coordinate orders.
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+      <PageHero
+        eyebrow="How we work"
+        title="How sourcing and export projects work"
+        intro="Follow the stages for your division to see what we prepare, when you make decisions and how we coordinate orders."
+      >
+        <nav aria-label="Project journeys" className="mt-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {divisionJourneys.map((journey) => (
               <li key={journey.id}>
                 <Link
                   to="/how-we-work"
                   hash={journey.id}
-                  className="font-semibold text-primary hover:underline"
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
                 >
                   {journey.audience}
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </nav>
+      </PageHero>
       <div className="container-x space-y-12 py-14 md:py-20">
         {divisionJourneys.map((journey) => (
           <section
@@ -141,7 +137,6 @@ function HowWeWork() {
           </div>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

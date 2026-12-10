@@ -1,5 +1,5 @@
 import { ClientOnly, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { industries } from "@/lib/site-content";
 import {
   intake,
@@ -87,6 +87,23 @@ const manufacturerFields: Field[] = [
 const inputClass =
   "mt-2 w-full border border-input bg-card px-4 py-3 text-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+function fieldError(field: Field, value: string, control: Element | RadioNodeList | null) {
+  const input = value.trim();
+  if (!input && field.required) return "This field is required.";
+  if (
+    field.type === "email" &&
+    input &&
+    control instanceof HTMLInputElement &&
+    (control.validity.typeMismatch || !/^[^@]+@[^@]+\.[^@]+$/.test(input))
+  ) {
+    return "Please enter a valid business email.";
+  }
+  if (field.name === "eligibility" && input !== "Yes") {
+    return "This service is for companies that manufacture the product in Egypt.";
+  }
+  return undefined;
+}
+
 export function InquiryPreparation({
   division,
   search,
@@ -99,6 +116,12 @@ export function InquiryPreparation({
   const [intent, setIntent] = useState(search.intent ?? setup.defaultIntent);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [draft, setDraft] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
+  const draftField = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (draft) draftField.current?.focus();
+  }, [draft]);
   const intentOptions = Object.entries(setup.intents);
   const fields = [
     ...businessFields,
@@ -123,16 +146,14 @@ export function InquiryPreparation({
     const value = (name: string) => String(data.get(name) ?? "").trim();
     const issues: Record<string, string> = {};
     for (const field of fields) {
-      const input = value(field.name);
-      if (!input && field.required) {
-        issues[field.name] = "This field is required.";
-      } else if (field.type === "email" && input && !/^\S+@\S+\.\S+$/.test(input)) {
-        issues[field.name] = "Please enter a valid business email.";
-      } else if (field.name === "eligibility" && input !== "Yes") {
-        issues["eligibility"] =
-          "This service is for companies that manufacture the product in Egypt.";
-      }
+      const error = fieldError(
+        field,
+        value(field.name),
+        e.currentTarget.elements.namedItem(field.name),
+      );
+      if (error) issues[field.name] = error;
     }
+    setCopyStatus("");
     setErrors(issues);
     const firstError = Object.keys(issues)[0];
     if (firstError) {
@@ -152,6 +173,37 @@ export function InquiryPreparation({
     );
   }
 
+  function updateDraft(event: FormEvent<HTMLFormElement>) {
+    setDraft("");
+    setCopyStatus("");
+    const control = event.target;
+    if (
+      !(
+        control instanceof HTMLInputElement ||
+        control instanceof HTMLTextAreaElement ||
+        control instanceof HTMLSelectElement
+      ) ||
+      !errors[control.name]
+    )
+      return;
+
+    const field = fields.find(({ name }) => name === control.name);
+    if (field && !fieldError(field, control.value, control)) {
+      setErrors(({ [control.name]: _resolved, ...remaining }) => remaining);
+    }
+  }
+
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopyStatus("Draft copied.");
+    } catch {
+      draftField.current?.focus();
+      draftField.current?.select();
+      setCopyStatus("Draft selected. Use your device’s copy command.");
+    }
+  }
+
   return (
     <>
       <PageHero eyebrow={setup.division} title={setup.title} intro={setup.description} />
@@ -160,22 +212,18 @@ export function InquiryPreparation({
           <div className="border-l-2 border-primary bg-card p-5 text-sm text-navy">
             <h2 className="text-lg font-semibold">Prepare your inquiry</h2>
             <p className="mt-2">
-              This checklist prepares a draft on this page. Copy it into email or WhatsApp, then
-              send it from that app. Add specifications or a product profile in the chosen app.
+              Prepare your draft, then open it in your email app or copy it into WhatsApp. Add
+              specifications or a product profile before sending.
             </p>
           </div>
-          <noscript>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Use the direct email or WhatsApp links to send your inquiry.
-            </p>
-          </noscript>
-          <ClientOnly>
-            <form
-              noValidate
-              onSubmit={prepare}
-              onChange={() => setDraft("")}
-              className="mt-8 space-y-6"
-            >
+          <ClientOnly
+            fallback={
+              <p className="mt-4 text-sm text-muted-foreground">
+                Use the direct email or WhatsApp links to send your inquiry.
+              </p>
+            }
+          >
+            <form noValidate onSubmit={prepare} onChange={updateDraft} className="mt-8 space-y-6">
               {Object.keys(errors).length > 0 && (
                 <p role="alert" className="text-sm font-semibold text-destructive">
                   Please check the highlighted fields.
@@ -249,7 +297,7 @@ export function InquiryPreparation({
               </div>
               <button
                 type="submit"
-                className="bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-navy"
+                className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-navy"
               >
                 Prepare inquiry draft
               </button>
@@ -263,7 +311,32 @@ export function InquiryPreparation({
               <label htmlFor="inquiry-draft" className="text-sm font-semibold text-navy">
                 Inquiry draft
               </label>
-              <textarea readOnly value={draft} rows={8} id="inquiry-draft" className={inputClass} />
+              <textarea
+                ref={draftField}
+                readOnly
+                value={draft}
+                rows={8}
+                id="inquiry-draft"
+                className={inputClass}
+              />
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <a
+                  href={`${emailHref}?subject=${encodeURIComponent(setup.title)}&body=${encodeURIComponent(draft.replace(/\r?\n/g, "\r\n"))}`}
+                  className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-navy"
+                >
+                  Open draft in email
+                </a>
+                <button
+                  type="button"
+                  onClick={copyDraft}
+                  className="py-2 text-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  Copy draft
+                </button>
+              </div>
+              <p aria-live="polite" className="mt-2 text-sm text-muted-foreground">
+                {copyStatus}
+              </p>
             </div>
           )}
         </div>

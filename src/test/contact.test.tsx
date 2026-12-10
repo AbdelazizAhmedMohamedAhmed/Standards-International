@@ -87,8 +87,24 @@ describe("Inquiry preparation", () => {
     );
     expect(screen.queryByLabelText("Inquiry draft")).not.toBeInTheDocument();
     enter(/^Do you represent/, "Yes");
+    expect(screen.getByLabelText(/^Do you represent/)).toHaveAttribute("aria-invalid", "false");
+    enter("Business email", "contact@@example.com");
     fireEvent.click(button);
-    const draft = screen.getByLabelText<HTMLTextAreaElement>("Inquiry draft").value;
+    const email = screen.getByLabelText("Business email");
+    expect(email).toHaveFocus();
+    expect(email).toHaveAccessibleDescription("Please enter a valid business email.");
+    expect(screen.queryByLabelText("Inquiry draft")).not.toBeInTheDocument();
+
+    enter("Business email", "contact@example.com");
+    expect(email).toHaveAttribute("aria-invalid", "false");
+    fireEvent.click(button);
+    const draftField = screen.getByLabelText<HTMLTextAreaElement>("Inquiry draft");
+    expect(draftField).toHaveFocus();
+    const draft = draftField.value;
+    const emailLink = screen.getByRole("link", { name: "Open draft in email" });
+    const mailto = new URL(emailLink.getAttribute("href")!);
+    expect(mailto.pathname).toBe("partner@standards-intl.com");
+    expect(mailto.searchParams.get("body")).toBe(draft.replace(/\n/g, "\r\n"));
     expect(draft).toContain("Inquiry: Introduce a product manufactured in Egypt");
     expect(draft).toContain("Product and manufacturing capabilities: Carton packaging");
     expect(screen.getByRole("status")).toHaveTextContent("Copy it into your chosen app");

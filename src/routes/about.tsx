@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import tradeImage from "@/assets/about-international-trade.jpg";
-import { PageHero, CtaBand } from "@/components/site/SiteChrome";
+import { PageHero } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -126,7 +126,6 @@ function About() {
           </div>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

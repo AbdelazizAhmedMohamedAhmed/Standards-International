@@ -8,7 +8,6 @@ import factory from "@/assets/real-inspection.jpg";
 import handshake from "@/assets/real-handshake.jpg";
 import { industries } from "@/lib/site-content";
 import { industryPhotos } from "@/lib/industry-photos";
-import { CtaBand } from "@/components/site/SiteChrome";
 
 const title = "International Sourcing & Export Development | STANDARDS INTERNATIONAL";
 const description =
@@ -261,8 +260,6 @@ function Index() {
           </figure>
         ))}
       </section>
-
-      <CtaBand />
     </>
   );
 }

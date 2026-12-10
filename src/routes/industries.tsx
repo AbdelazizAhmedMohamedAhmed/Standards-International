@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { industries, industryDescriptions, industryProducts } from "@/lib/site-content";
 import { industryPhotos } from "@/lib/industry-photos";
 import { sectorKey } from "@/lib/inquiry-preparation";
-import { CtaBand } from "@/components/site/SiteChrome";
+import { PageHero } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/industries")({
   head: () => ({
@@ -38,20 +38,27 @@ export const Route = createFileRoute("/industries")({
 function Industries() {
   return (
     <>
-      <section className="border-b border-border">
-        <div className="container-x flex flex-col justify-between gap-4 py-8 md:flex-row md:items-end md:py-10">
-          <div>
-            <p className="eyebrow">Sourcing &amp; export development</p>
-            <h1 className="mt-3 text-3xl font-serif font-medium tracking-tight leading-tight md:text-4xl">
-              Industries
-            </h1>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            Explore product examples in five focus sectors for sourcing from Egypt and developing
-            exports with Egyptian manufacturers.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Sourcing & export development"
+        title="Industries"
+        intro="Explore product examples in five focus sectors for sourcing from Egypt and developing exports with Egyptian manufacturers."
+      >
+        <nav aria-label="Industry sectors" className="mt-6">
+          <ul className="flex flex-wrap gap-2">
+            {industries.map((name, index) => (
+              <li key={name}>
+                <Link
+                  to="/industries"
+                  hash={`sector-${index + 1}`}
+                  className="inline-flex min-h-11 items-center border border-border px-3 py-2 text-sm font-semibold text-navy transition-colors hover:border-primary hover:text-primary"
+                >
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
 
       <div className="container-x divide-y divide-border">
         {industries.map((name, i) => (
@@ -110,8 +117,6 @@ function Industries() {
           </section>
         ))}
       </div>
-
-      <CtaBand />
     </>
   );
 }
