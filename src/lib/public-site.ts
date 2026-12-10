@@ -1,4 +1,3 @@
-import { coreServices, executionSteps, homeHeadline, tradeIntroduction } from "./home-content";
 import {
   companyContact,
   companyProfiles,
@@ -89,9 +88,9 @@ const divisionPages = divisions.flatMap((division): PublicPage[] => {
 export const publicPages: PublicPage[] = [
   {
     path: "/",
-    title: homeHeadline,
+    title: "Connecting Egyptian Manufacturing with Global Demand",
     description: publicPositioning,
-    body: `${tradeIntroduction}\n\n## Divisions\n\n${divisionLinks}\n\n## Core services\n\n${bullets(coreServices.map(({ title, description }) => `**${title}** — ${description}`))}\n\n## Trade execution process\n\n${executionSteps.map(({ title, description }, index) => `${index + 1}. **${title}** — ${description}`).join("\n")}\n\n## Focus sectors\n\n${bullets(industries)}\n\n${inquiryStatus}\n\n## Contact\n\n${contact}`,
+    body: `## Divisions\n\n${divisionLinks}\n\n## Focus sectors\n\n${bullets(industries)}\n\n${inquiryStatus}\n\n## Contact\n\n${contact}`,
   },
   {
     path: "/about",

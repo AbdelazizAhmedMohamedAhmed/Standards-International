@@ -1,12 +1,14 @@
+import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import heroPoster from "@/assets/video-port-day-poster.jpg";
 import meeting from "@/assets/real-meeting.jpg";
-import inspection from "@/assets/real-inspection.jpg";
-import { companyContact, industries, SITE_URL } from "@/lib/site-content";
-import { executionSteps, homeHeadline, tradeIntroduction } from "@/lib/home-content";
+import ship from "@/assets/real-ship.jpg";
+import factory from "@/assets/real-inspection.jpg";
+import handshake from "@/assets/real-handshake.jpg";
+import { industries } from "@/lib/site-content";
 import { industryPhotos } from "@/lib/industry-photos";
-import { EditorialArrow, EditorialHeading, ServiceIndex } from "@/components/site/Editorial";
+import { CtaBand } from "@/components/site/SiteChrome";
 
 const title = "International Sourcing & Export Development | STANDARDS INTERNATIONAL";
 const description =
@@ -16,22 +18,14 @@ const divisions = [
   {
     title: "International Buyer Services",
     path: "/international-buyer-services",
-    audience: "For importers",
     overview:
-      "Source from Egypt, evaluate suppliers and get local support as an order moves from quotation to shipment.",
-    inquiry: "/submit-a-sourcing-request",
-    inquiryLabel: "Start a sourcing inquiry",
-    photo: inspection,
+      "Find Egyptian suppliers, assess a potential supplier or get local support with an existing order.",
   },
   {
     title: "Export Development Services",
     path: "/export-development-services",
-    audience: "For exporters",
     overview:
-      "Assess new markets, meet qualified buyers and distributors, and develop export opportunities for Egyptian-made products.",
-    inquiry: "/submit-your-product",
-    inquiryLabel: "Start an export inquiry",
-    photo: meeting,
+      "For Egyptian manufacturers seeking their first export customers, new markets or additional orders.",
   },
 ] as const;
 
@@ -78,163 +72,135 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const reasons = [
+  {
+    t: "Clear standards",
+    b: "We agree on product specifications, commercial priorities and the checks each project needs.",
+  },
+  {
+    t: "Commercial integrity",
+    b: "We document findings, identify open questions and confirm who makes each decision.",
+  },
+  {
+    t: "Commercial research",
+    b: "We assess the fit between product requirements, manufacturing capabilities and buyer demand.",
+  },
+  {
+    t: "Order follow-through",
+    b: "We coordinate agreed milestones and follow up on outstanding actions with the parties involved.",
+  },
+];
+
 function Index() {
   return (
-    <div className="trade-home">
-      <section aria-labelledby="home-headline">
-        <div className="container-x home-masthead">
-          <div className="fade-up">
-            <p className="editorial-eyebrow">International trade intermediary</p>
-            <h1 id="home-headline" aria-label={homeHeadline}>
-              Connecting Businesses.
-              <br />
-              <em>Beyond Borders.</em>
-            </h1>
-          </div>
-          <div className="home-masthead-aside fade-up">
-            <p>
-              Find the right trade partners. Develop new markets. Move international business
-              forward from Egypt.
-            </p>
-            <Link to="/contact" className="editorial-button">
-              Discuss your trade needs <EditorialArrow />
+    <>
+      <section className="relative isolate overflow-hidden bg-navy">
+        <img
+          src={heroPoster}
+          alt=""
+          aria-hidden
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 size-full object-cover opacity-60"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/80 to-transparent" />
+        <div className="container-x py-10 sm:py-14 md:py-20">
+          <p className="eyebrow fade-up !text-gold">
+            International Sourcing &amp; Export Development
+          </p>
+          <h1 className="fade-up mt-4 max-w-3xl text-4xl sm:text-5xl font-serif font-medium tracking-tight leading-[1.04] text-navy-foreground md:text-7xl">
+            Connecting Egyptian Manufacturing with Global Demand.
+          </h1>
+          <p className="fade-up mt-5 max-w-2xl text-base sm:text-lg text-navy-foreground/80">
+            We help international buyers source, evaluate and manage Egyptian suppliers. We help
+            Egyptian manufacturers identify international buyers, develop export opportunities and
+            coordinate orders.
+          </p>
+          <div className="fade-up mt-7 flex flex-wrap gap-3">
+            <Link
+              to="/international-buyer-services"
+              className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-background hover:text-navy"
+            >
+              International Buyer Services <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              to="/export-development-services"
+              className="inline-flex items-center gap-2 border border-navy-foreground/60 bg-navy px-5 py-3 text-sm font-semibold text-navy-foreground transition hover:bg-background hover:text-navy"
+            >
+              Export Development Services <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
-        <figure className="home-hero-image">
-          <img
-            src={heroPoster}
-            alt="Aerial view of a container terminal at the Port of Cork"
-            fetchPriority="high"
-          />
-          <a
-            href="#about-standards"
-            className="home-hero-scroll"
-            aria-label="Explore Standards International"
-          >
-            <ArrowDown aria-hidden="true" className="size-5" />
-          </a>
-        </figure>
       </section>
 
-      <section className="container-x editorial-section editorial-split" id="about-standards">
-        <EditorialHeading label="About us">
-          Trade starts with the right connection.
-        </EditorialHeading>
-        <div className="editorial-copy">
-          <p>{tradeIntroduction}</p>
-          <Link to="/about" className="editorial-text-link">
-            About Standards <EditorialArrow />
-          </Link>
+      <section className="border-b border-border bg-card">
+        <div className="container-x grid gap-8 py-12 md:grid-cols-2">
+          {divisions.map((division) => (
+            <div key={division.path} className="border-t-2 border-primary pt-5 last:border-navy">
+              <h2 className="font-serif text-2xl font-medium text-navy">
+                <Link to={division.path} className="hover:text-primary">
+                  {division.title}
+                </Link>
+              </h2>
+              <p className="mt-2 max-w-lg text-muted-foreground">{division.overview}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="home-solutions">
-        <div className="container-x editorial-section">
-          <EditorialHeading label="Who we serve">
-            Two paths into international trade.
-          </EditorialHeading>
-          <div className="home-solutions-grid">
-            {divisions.map((division) => (
-              <article key={division.path}>
-                <Link
-                  to={division.path}
-                  aria-label={division.title}
-                  className="editorial-image-link"
-                >
-                  <img src={division.photo} alt="" loading="lazy" />
-                </Link>
-                <div className="home-solution-copy">
-                  <p className="editorial-eyebrow">{division.audience}</p>
-                  <h3>
-                    <Link to={division.path}>{division.title}</Link>
-                  </h3>
-                  <p>{division.overview}</p>
-                  <Link to={division.inquiry} className="editorial-text-link">
-                    {division.inquiryLabel} <EditorialArrow />
-                  </Link>
-                </div>
-              </article>
+      <section className="container-x grid items-center gap-16 py-24 md:grid-cols-2">
+        <img
+          src={meeting}
+          alt="Taking notes during a business meeting"
+          width={1280}
+          height={1600}
+          loading="lazy"
+          className="aspect-[4/5] w-full object-cover"
+        />
+        <div>
+          <p className="eyebrow">Why STANDARDS</p>
+          <h2 className="mt-4 text-3xl font-serif font-medium tracking-tight md:text-5xl">
+            How we support your decisions
+          </h2>
+          <div className="mt-10 space-y-8">
+            {reasons.map((r) => (
+              <div key={r.t} className="border-l-2 border-primary pl-6">
+                <h3 className="text-lg font-bold">{r.t}</h3>
+                <p className="mt-1 text-muted-foreground">{r.b}</p>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="container-x editorial-section editorial-split" id="core-services">
-        <EditorialHeading label="Our services">Support at every stage of trade.</EditorialHeading>
-        <ServiceIndex />
-      </section>
-
-      <section className="home-markets">
-        <div className="container-x editorial-section">
-          <div className="editorial-split">
-            <EditorialHeading label="Market development">
-              From Egypt to new markets.
-            </EditorialHeading>
-            <div className="editorial-copy">
-              <p>
-                We assess where products can compete, shortlist markets and identify importers or
-                distributors that fit the product and your commercial objectives.
-              </p>
-              <Link to="/export-development-services" className="editorial-text-link">
-                Explore export development <EditorialArrow />
-              </Link>
-            </div>
-          </div>
-          <figure className="home-map">
-            <img
-              src="/images/trade-world-map.webp"
-              alt="World map centered on Africa and Europe"
-              width="1440"
-              height="680"
-              loading="lazy"
-            />
-            <figcaption>
-              <span aria-hidden="true" /> Cairo, Egypt
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="container-x editorial-section">
-        <div className="editorial-split home-section-top">
-          <EditorialHeading label="Our process">From brief to execution.</EditorialHeading>
-          <Link to="/how-we-work" className="editorial-text-link">
-            See how we work <EditorialArrow />
+          <Link
+            to="/about"
+            className="mt-8 inline-flex items-center gap-2 font-semibold text-primary"
+          >
+            About STANDARDS <ArrowRight className="size-4" />
           </Link>
         </div>
-        <ol className="home-process">
-          {executionSteps.map((step, index) => (
-            <li key={step.title}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
-      <section className="home-industries">
-        <div className="container-x editorial-section">
-          <div className="editorial-split home-section-top">
-            <EditorialHeading label="Industries">Where we focus.</EditorialHeading>
-            <Link to="/industries" className="editorial-text-link">
-              Explore all industries <EditorialArrow />
-            </Link>
-          </div>
-          <ul className="home-industry-grid">
-            {industries.map((name, index) => (
-              <li key={name}>
+      <section className="bg-navy text-navy-foreground">
+        <div className="container-x py-24">
+          <p className="eyebrow !text-gold">Industries</p>
+          <h2 className="mt-4 max-w-2xl text-3xl font-serif font-medium tracking-tight text-navy-foreground md:text-5xl">
+            Sectors we focus on
+          </h2>
+          <ul className="mt-12 grid gap-px bg-navy-foreground/10 sm:grid-cols-2 lg:grid-cols-5">
+            {industries.map((name, i) => (
+              <li key={name} className="bg-navy">
                 <Link
                   to="/industries"
-                  hash={`sector-${index + 1}`}
-                  className="editorial-image-link"
+                  hash={`sector-${i + 1}`}
+                  className="group block overflow-hidden"
                 >
-                  <img src={industryPhotos[name]} alt="" loading="lazy" />
-                  <span>
-                    {name}
-                    <EditorialArrow />
-                  </span>
+                  <img
+                    src={industryPhotos[name]}
+                    alt=""
+                    loading="lazy"
+                    width={960}
+                    height={640}
+                    className="aspect-[3/2] w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <span className="block p-5 font-display font-semibold">{name}</span>
                 </Link>
               </li>
             ))}
@@ -242,24 +208,61 @@ function Index() {
         </div>
       </section>
 
-      <section className="home-inquiry">
-        <div className="container-x editorial-section editorial-split">
-          <EditorialHeading label="Inquiries">What’s your next trade opportunity?</EditorialHeading>
-          <div className="home-inquiry-links">
-            {divisions.map((division) => (
-              <Link key={division.inquiry} to={division.inquiry}>
-                {division.inquiryLabel} <EditorialArrow />
-              </Link>
-            ))}
-            <div className="home-contact-details">
-              <a href={`mailto:${companyContact.generalEmail}`}>{companyContact.generalEmail}</a>
-              <span>
-                <MapPin aria-hidden="true" className="size-4" /> {companyContact.location}
-              </span>
-            </div>
-          </div>
+      <section className="container-x grid gap-6 py-16 md:grid-cols-2">
+        <div>
+          <h2 className="text-3xl font-serif font-medium tracking-tight md:text-4xl">
+            How we work
+          </h2>
+          <p className="mt-4 max-w-md text-muted-foreground">
+            Each engagement starts with a clear brief. We agree when to assess the evidence and when
+            you need to approve the next step.
+          </p>
+        </div>
+        <div className="flex flex-col items-start justify-center gap-4">
+          <Link
+            to="/how-we-work"
+            hash="buyers"
+            className="font-semibold text-primary hover:underline"
+          >
+            See the buyer journey
+          </Link>
+          <Link
+            to="/how-we-work"
+            hash="manufacturers"
+            className="font-semibold text-primary hover:underline"
+          >
+            See the manufacturer journey
+          </Link>
         </div>
       </section>
-    </div>
+
+      <section className="container-x grid gap-4 pb-24 md:grid-cols-3">
+        {[
+          [ship, "Container ship at sea", "Shipment coordination"],
+          [factory, "Inspector checking a bottling line", "Independent inspection coordination"],
+          [
+            handshake,
+            "Business partners shaking hands over an agreement",
+            "Building lasting partnerships",
+          ],
+        ].map(([src, alt, cap]) => (
+          <figure key={cap} className="group overflow-hidden">
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              width={1600}
+              height={1008}
+              className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <figcaption className="mt-3 font-display text-sm font-semibold text-navy">
+              {cap}
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+
+      <CtaBand />
+    </>
   );
 }

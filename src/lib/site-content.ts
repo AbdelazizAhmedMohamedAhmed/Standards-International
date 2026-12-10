@@ -277,12 +277,6 @@ export const buildingMaterialsImage = "/images/building-materials-range.webp";
 
 export const mediaCredits = [
   {
-    item: "Global market development map",
-    author: "Natural Earth",
-    license: "Public domain; map rendered from Natural Earth land data",
-    url: "https://www.naturalearthdata.com/about/terms-of-use/",
-  },
-  {
     item: "Home banner still — frame from the Port of Cork container-terminal video",
     author: "Filming Cork",
     license: "CC BY 3.0; still frame extracted from the source video",
