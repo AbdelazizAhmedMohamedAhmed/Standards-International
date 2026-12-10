@@ -99,6 +99,7 @@ export function InquiryPreparation({
   const [intent, setIntent] = useState(search.intent ?? setup.defaultIntent);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [draft, setDraft] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
   const intentOptions = Object.entries(setup.intents);
   const fields = [
     ...businessFields,
@@ -133,6 +134,7 @@ export function InquiryPreparation({
           "This service is for companies that manufacture the product in Egypt.";
       }
     }
+    setCopyStatus("");
     setErrors(issues);
     const firstError = Object.keys(issues)[0];
     if (firstError) {
@@ -152,6 +154,20 @@ export function InquiryPreparation({
     );
   }
 
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopyStatus("Draft copied.");
+    } catch {
+      const field = document.getElementById("inquiry-draft");
+      if (field instanceof HTMLTextAreaElement) {
+        field.focus();
+        field.select();
+      }
+      setCopyStatus("Draft selected. Use your device’s copy command.");
+    }
+  }
+
   return (
     <>
       <PageHero eyebrow={setup.division} title={setup.title} intro={setup.description} />
@@ -160,8 +176,8 @@ export function InquiryPreparation({
           <div className="border-l-2 border-primary bg-card p-5 text-sm text-navy">
             <h2 className="text-lg font-semibold">Prepare your inquiry</h2>
             <p className="mt-2">
-              This checklist prepares a draft on this page. Copy it into email or WhatsApp, then
-              send it from that app. Add specifications or a product profile in the chosen app.
+              Prepare your draft, then open it in your email app or copy it into WhatsApp. Add
+              specifications or a product profile before sending.
             </p>
           </div>
           <noscript>
@@ -173,7 +189,10 @@ export function InquiryPreparation({
             <form
               noValidate
               onSubmit={prepare}
-              onChange={() => setDraft("")}
+              onChange={() => {
+                setDraft("");
+                setCopyStatus("");
+              }}
               className="mt-8 space-y-6"
             >
               {Object.keys(errors).length > 0 && (
@@ -247,10 +266,7 @@ export function InquiryPreparation({
                   );
                 })}
               </div>
-              <button
-                type="submit"
-                className="bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-navy"
-              >
+              <button type="submit" className="editorial-button">
                 Prepare inquiry draft
               </button>
             </form>
@@ -264,6 +280,20 @@ export function InquiryPreparation({
                 Inquiry draft
               </label>
               <textarea readOnly value={draft} rows={8} id="inquiry-draft" className={inputClass} />
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <a
+                  href={`${emailHref}?subject=${encodeURIComponent(setup.title)}&body=${encodeURIComponent(draft)}`}
+                  className="editorial-button"
+                >
+                  Open draft in email
+                </a>
+                <button type="button" onClick={copyDraft} className="editorial-text-link">
+                  Copy draft
+                </button>
+              </div>
+              <p aria-live="polite" className="mt-2 text-sm text-muted-foreground">
+                {copyStatus}
+              </p>
             </div>
           )}
         </div>

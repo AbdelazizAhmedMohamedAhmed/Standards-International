@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { EditorialArrow } from "./Editorial";
 import { companyContact, companyProfiles } from "@/lib/site-content";
 import { getWhatsAppLink } from "@/lib/whatsapp";
 
@@ -12,6 +13,13 @@ const nav = [
   { to: "/industries", label: "Industries" },
   { to: "/how-we-work", label: "How We Work" },
   { to: "/faq", label: "FAQ" },
+] as const;
+
+const mainNav = [
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/industries", label: "Industries" },
+  { to: "/how-we-work", label: "How we work" },
 ] as const;
 
 export function Header() {
@@ -28,13 +36,13 @@ export function Header() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open]);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="container-x flex h-20 items-center justify-between">
+    <header className="editorial-chrome site-editorial-header sticky top-0 z-40 border-b">
+      <div className="container-x flex h-[4.5rem] items-center justify-between">
         <Link to="/" aria-label="Home">
           <Logo />
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-8">
-          {nav.map((n) => (
+          {mainNav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
@@ -47,11 +55,8 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <Link
-            to="/contact"
-            className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-navy"
-          >
-            Contact
+          <Link to="/contact" className="editorial-button">
+            Contact <EditorialArrow />
           </Link>
         </nav>
         <button
@@ -73,7 +78,7 @@ export function Header() {
         className="border-t border-border bg-background lg:hidden"
       >
         <div className="container-x flex flex-col py-4">
-          {[...nav, { to: "/contact", label: "Contact" } as const].map((n) => (
+          {[...mainNav, { to: "/contact", label: "Contact" } as const].map((n) => (
             <Link
               key={n.to}
               to={n.to}
@@ -92,13 +97,15 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-navy-foreground">
+    <footer className="editorial-chrome bg-navy text-navy-foreground">
       <div className="container-x grid gap-12 py-16 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo inverse />
-          <p className="mt-6 max-w-sm text-sm text-navy-foreground/70">
-            International sourcing and export development for international buyers and Egyptian
-            manufacturers.
+          <p className="mt-6 max-w-sm font-serif text-2xl font-normal leading-tight text-navy-foreground">
+            Connecting Businesses. Beyond Borders.
+          </p>
+          <p className="mt-3 max-w-sm text-sm text-navy-foreground/75">
+            International trade intermediation, sourcing and export development from Egypt.
           </p>
         </div>
         <div>
@@ -200,7 +207,7 @@ export function PageHero({
   intro: string;
 }) {
   return (
-    <section className="border-b border-border">
+    <section className="editorial-page-hero border-b border-border">
       <div className="container-x py-20 md:py-28">
         <p className="eyebrow fade-up">{eyebrow}</p>
         <h1 className="fade-up mt-5 max-w-4xl text-4xl font-serif font-medium tracking-tight leading-[1.05] md:text-6xl">

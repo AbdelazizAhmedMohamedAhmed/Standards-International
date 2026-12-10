@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { ServiceIndex } from "@/components/site/Editorial";
 import { PageHero } from "@/components/site/SiteChrome";
 import { divisions } from "@/lib/division-content";
 import { divisionHead } from "@/lib/division-seo";
@@ -41,6 +42,12 @@ function Services() {
             </Link>
           </article>
         ))}
+      </section>
+      <section className="container-x pb-20" aria-labelledby="service-index-title">
+        <h2 id="service-index-title" className="mb-6 font-serif text-3xl">
+          Core services
+        </h2>
+        <ServiceIndex />
       </section>
     </>
   );

@@ -17,6 +17,9 @@ export const getRouter = () => {
     ...(nonce ? { ssr: { nonce } } : {}),
     context: { queryClient },
     scrollRestoration: true,
+    defaultViewTransition:
+      typeof window !== "undefined" &&
+      !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
     defaultPreloadStaleTime: 0,
   });
 
