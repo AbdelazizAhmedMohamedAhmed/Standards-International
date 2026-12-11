@@ -1,7 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { TradeImage } from "./TradeImage";
+import type { TradePhoto } from "@/lib/trade-photos";
+// Brand marks from Simple Icons v13 (CC0).
+import linkedinMark from "@/assets/social/linkedin.svg";
+import facebookMark from "@/assets/social/facebook.svg";
 import { companyContact, companyProfiles } from "@/lib/site-content";
 import { getWhatsAppLink } from "@/lib/whatsapp";
 
@@ -110,6 +115,8 @@ const policyLinks = [
   { to: "/credits", label: "Photo & video credits" },
 ] as const;
 
+const socialMarks = { LinkedIn: linkedinMark, Facebook: facebookMark } as const;
+
 const footerLinkClass =
   "text-navy-foreground/85 underline-offset-4 hover:text-navy-foreground hover:underline";
 
@@ -121,16 +128,16 @@ export function Footer() {
           <h2 className="font-serif text-2xl font-medium text-navy-foreground md:text-3xl">
             Start a trade inquiry
           </h2>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid gap-3 sm:flex sm:flex-wrap">
             <Link
               to="/submit-a-sourcing-request"
-              className="inline-flex min-h-11 items-center gap-2 bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-background hover:text-navy"
+              className="inline-flex min-h-11 items-center justify-between gap-2 bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-background hover:text-navy"
             >
               Submit a Sourcing Request <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
             <Link
               to="/submit-your-product"
-              className="inline-flex min-h-11 items-center gap-2 border border-navy-foreground/50 px-4 py-2 text-sm font-semibold transition-colors hover:bg-background hover:text-navy"
+              className="inline-flex min-h-11 items-center justify-between gap-2 border border-navy-foreground/50 px-4 py-2 text-sm font-semibold transition-colors hover:bg-background hover:text-navy"
             >
               Submit Your Product <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
@@ -145,19 +152,17 @@ export function Footer() {
               International sourcing and export development for international buyers and Egyptian
               manufacturers.
             </p>
-            <ul
-              aria-label="Social profiles"
-              className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm"
-            >
+            <ul aria-label="Social profiles" className="mt-5 flex flex-wrap gap-2 text-sm">
               {companyProfiles.map(({ name, url }) => (
                 <li key={name}>
                   <a
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 ${footerLinkClass}`}
+                    className="inline-flex min-h-11 items-center gap-2 border border-navy-foreground/25 px-3 font-semibold transition-colors hover:border-gold hover:bg-navy-foreground/10"
                   >
-                    {name} <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                    <img src={socialMarks[name]} alt="" width={16} height={16} />
+                    {name}
                   </a>
                 </li>
               ))}
@@ -182,14 +187,18 @@ export function Footer() {
           ))}
           <div>
             <h2 className="eyebrow !text-gold">Get in touch</h2>
-            <p className="mt-3 text-sm text-navy-foreground/85">{companyContact.location}</p>
+            <p className="mt-3 flex items-center gap-2 text-sm text-navy-foreground/85">
+              <MapPin aria-hidden="true" className="size-4 shrink-0 text-gold" />
+              {companyContact.location}
+            </p>
             <ul className="mt-3 space-y-2 text-sm">
               {[
-                companyContact.generalEmail,
-                companyContact.salesEmail,
-                companyContact.partnerEmail,
-              ].map((email) => (
+                ["General inquiries", companyContact.generalEmail],
+                ["Buyer inquiries", companyContact.salesEmail],
+                ["Manufacturer inquiries", companyContact.partnerEmail],
+              ].map(([label, email]) => (
                 <li key={email}>
+                  <span className="block text-xs text-navy-foreground/70">{label}</span>
                   <a href={`mailto:${email}`} className={`break-words ${footerLinkClass}`}>
                     {email}
                   </a>
@@ -200,8 +209,9 @@ export function Footer() {
                   href={getWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={footerLinkClass}
+                  className={`inline-flex items-center gap-2 ${footerLinkClass}`}
                 >
+                  <MessageCircle aria-hidden="true" className="size-4 shrink-0 text-gold" />
                   WhatsApp: {companyContact.whatsappDisplay}
                 </a>
               </li>
@@ -231,24 +241,43 @@ export function PageHero({
   eyebrow,
   title,
   intro,
+  photo,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
+  photo?: TradePhoto;
   children?: ReactNode;
 }) {
   return (
-    <section className="border-b border-border">
-      <div className="container-x py-10 sm:py-14 md:py-18">
-        <p className="eyebrow fade-up">{eyebrow}</p>
-        <h1 className="fade-up mt-5 max-w-4xl text-4xl font-serif font-medium tracking-tight leading-[1.05] md:text-6xl">
-          {title}
-        </h1>
-        <p className="fade-up mt-4 max-w-[65ch] text-base leading-relaxed text-muted-foreground md:text-lg">
-          {intro}
-        </p>
-        {children}
+    <section className="border-b border-border bg-section">
+      <div
+        className={
+          photo
+            ? "container-x grid items-center gap-7 py-9 sm:py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10 lg:gap-16 lg:py-16"
+            : "container-x py-10 sm:py-14 md:py-16"
+        }
+      >
+        <div className="min-w-0">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mt-4 max-w-4xl text-balance font-serif text-4xl font-medium leading-[1.05] tracking-tight lg:text-6xl">
+            {title}
+          </h1>
+          <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-foreground/85 md:text-lg">
+            {intro}
+          </p>
+          {children}
+        </div>
+        {photo && (
+          <div className="relative min-w-0 border-b-2 border-gold bg-muted">
+            <TradeImage
+              photo={photo}
+              priority
+              className="aspect-[16/8] w-full object-cover md:aspect-[4/3]"
+            />
+          </div>
+        )}
       </div>
     </section>
   );

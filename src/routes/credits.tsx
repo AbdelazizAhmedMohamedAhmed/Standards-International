@@ -33,25 +33,30 @@ function Credits() {
         title="Photo & video credits"
         intro="Sources and licenses for the photographs and videos used on the STANDARDS website."
       />
-      <ul className="container-x my-8 divide-y divide-border sm:my-12">
-        {mediaCredits.map((c) => (
-          <li key={c.item} className="grid gap-1 py-4 md:grid-cols-[1fr_1.1fr_auto] md:gap-6">
-            <span className="font-semibold">{c.item}</span>
-            <span className="text-muted-foreground">
-              {c.author} · {c.license}
-            </span>
-            <a
-              href={c.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Source for ${c.item} (opens in a new tab)`}
-              className="text-primary underline underline-offset-4 md:text-right"
+      <div className="container-x py-10 sm:py-14">
+        <ul className="divide-y divide-border border border-border bg-card">
+          {mediaCredits.map((c) => (
+            <li
+              key={c.item}
+              className="grid gap-2 px-5 py-4 md:grid-cols-[1fr_1.1fr_auto] md:gap-6"
             >
-              Source
-            </a>
-          </li>
-        ))}
-      </ul>
+              <span className="font-semibold">{c.item}</span>
+              <span className="text-muted-foreground">
+                {c.author} · {c.license}
+              </span>
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Source for ${c.item} (opens in a new tab)`}
+                className="text-primary underline underline-offset-4 md:text-right"
+              >
+                Source
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
 }

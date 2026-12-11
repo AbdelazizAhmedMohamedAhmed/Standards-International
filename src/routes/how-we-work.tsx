@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import factory from "@/assets/real-inspection.jpg";
-import handshake from "@/assets/real-handshake.jpg";
+import { tradePhotos } from "@/lib/trade-photos";
+import { TradeImage } from "@/components/site/TradeImage";
 import { divisionJourneys, tradePreparation } from "@/lib/site-content";
 import { PageHero } from "@/components/site/SiteChrome";
 import { FaqAnswers } from "@/components/site/FaqAnswers";
@@ -35,6 +35,7 @@ function HowWeWork() {
     <>
       <PageHero
         eyebrow="How we work"
+        photo={tradePhotos.meeting}
         title="How sourcing and export projects work"
         intro="Follow the stages for your division to see what we prepare, when you make decisions and how we coordinate orders."
       >
@@ -81,18 +82,15 @@ function HowWeWork() {
                   ? "Explore buyer services"
                   : "Explore export development services"}
               </Link>
-              <img
-                src={journey.id === "buyers" ? factory : handshake}
-                alt=""
-                width={journey.id === "buyers" ? 1280 : 1600}
-                height={journey.id === "buyers" ? 1600 : 1008}
-                loading="lazy"
-                className="mt-6 hidden aspect-[4/3] w-full object-cover lg:block"
+              <TradeImage
+                photo={journey.id === "buyers" ? tradePhotos.inspection : tradePhotos.handshake}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                className="mt-6 aspect-[2/1] w-full border-b-2 border-gold object-cover lg:aspect-[4/3]"
               />
             </div>
             <ol className="grid gap-5 sm:grid-cols-2">
               {journey.stages.map((stage, index) => (
-                <li key={stage.title} className="border-l-2 border-primary pl-4">
+                <li key={stage.title} className="border-t-2 border-primary bg-card p-4">
                   <h3 className="text-base font-semibold text-navy">
                     {index + 1}. {stage.title}
                   </h3>

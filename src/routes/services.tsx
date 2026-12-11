@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/site/SiteChrome";
+import { PhotoCard } from "@/components/site/PhotoCard";
+import { tradePhotos } from "@/lib/trade-photos";
 import { divisions } from "@/lib/division-content";
 import { divisionHead } from "@/lib/division-seo";
 
@@ -25,21 +27,27 @@ function Services() {
         aria-label="Service divisions"
       >
         {divisions.map((division) => (
-          <article key={division.id} className="border-t-2 border-primary bg-muted p-7">
-            <h2 className="font-serif text-3xl text-navy">{division.title}</h2>
-            <p className="mt-4 text-muted-foreground">{division.description}</p>
+          <PhotoCard
+            key={division.id}
+            photo={division.id === "buyer" ? tradePhotos.warehouse : tradePhotos.handshake}
+            eyebrow={
+              division.id === "buyer" ? "For international buyers" : "For Egyptian manufacturers"
+            }
+            title={division.title}
+            description={division.description}
+          >
             <Link
               to={
                 division.id === "buyer"
                   ? "/international-buyer-services"
                   : "/export-development-services"
               }
-              className="mt-5 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+              className="action-link text-sm"
             >
               Explore {division.title}
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
-          </article>
+          </PhotoCard>
         ))}
       </section>
     </>

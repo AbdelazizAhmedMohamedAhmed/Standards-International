@@ -1,11 +1,9 @@
 import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroPoster from "@/assets/video-port-day-poster.jpg";
-import meeting from "@/assets/real-meeting.jpg";
-import ship from "@/assets/real-ship.jpg";
-import factory from "@/assets/real-inspection.jpg";
-import handshake from "@/assets/real-handshake.jpg";
+import { tradePhotos } from "@/lib/trade-photos";
+import { TradeImage } from "@/components/site/TradeImage";
+import { PhotoCard } from "@/components/site/PhotoCard";
 import { industries } from "@/lib/site-content";
 import { industryPhotos } from "@/lib/industry-photos";
 
@@ -17,12 +15,16 @@ const divisions = [
   {
     title: "International Buyer Services",
     path: "/international-buyer-services",
+    eyebrow: "For international buyers",
+    photo: tradePhotos.warehouse,
     overview:
       "Find Egyptian suppliers, assess a potential supplier or get local support with an existing order.",
   },
   {
     title: "Export Development Services",
     path: "/export-development-services",
+    eyebrow: "For Egyptian manufacturers",
+    photo: tradePhotos.handshake,
     overview:
       "For Egyptian manufacturers seeking their first export customers, new markets or additional orders.",
   },
@@ -94,22 +96,22 @@ function Index() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy">
-        <img
-          src={heroPoster}
-          alt=""
-          aria-hidden
-          fetchPriority="high"
-          className="absolute inset-0 -z-10 size-full object-cover opacity-60"
+        <TradeImage
+          photo={tradePhotos.terminal}
+          sizes="(min-width: 768px) 62vw, 100vw"
+          priority
+          decorative
+          className="absolute inset-0 -z-20 size-full object-cover object-[63%_50%] md:left-[38%] md:w-[62%] md:object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/80 to-transparent" />
-        <div className="container-x py-10 sm:py-14 md:py-20">
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy/85 via-navy/90 via-75% to-navy/45 md:bg-linear-to-r md:from-navy md:via-navy/85 md:via-50% md:to-navy/15" />
+        <div className="container-x pt-12 pb-16 sm:py-16 lg:py-24">
           <p className="eyebrow fade-up !text-gold">
             International Sourcing &amp; Export Development
           </p>
-          <h1 className="fade-up mt-4 max-w-3xl text-4xl sm:text-5xl font-serif font-medium tracking-tight leading-[1.04] text-navy-foreground md:text-7xl">
+          <h1 className="fade-up mt-4 max-w-3xl text-balance font-serif text-4xl font-medium leading-[1.04] tracking-tight text-navy-foreground sm:text-5xl lg:text-7xl">
             Connecting Egyptian Manufacturing with Global Demand.
           </h1>
-          <p className="fade-up mt-5 max-w-2xl text-base sm:text-lg text-navy-foreground/80">
+          <p className="fade-up mt-5 max-w-2xl text-base sm:text-lg text-navy-foreground/95">
             We help international buyers source, evaluate and manage Egyptian suppliers. We help
             Egyptian manufacturers identify international buyers, develop export opportunities and
             coordinate orders.
@@ -131,29 +133,35 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-card">
-        <div className="container-x grid gap-8 py-12 md:grid-cols-2">
+      <section
+        className="border-b border-border bg-section"
+        aria-label="Sourcing and export services"
+      >
+        <div className="container-x grid gap-5 py-10 sm:gap-6 md:grid-cols-2 md:py-14">
           {divisions.map((division) => (
-            <div key={division.path} className="border-t-2 border-primary pt-5 last:border-navy">
-              <h2 className="font-serif text-2xl font-medium text-navy">
-                <Link to={division.path} className="hover:text-primary">
-                  {division.title}
-                </Link>
-              </h2>
-              <p className="mt-2 max-w-lg text-muted-foreground">{division.overview}</p>
-            </div>
+            <PhotoCard
+              key={division.path}
+              photo={division.photo}
+              eyebrow={division.eyebrow}
+              title={division.title}
+              description={division.overview}
+            >
+              <Link
+                to={division.path}
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                Explore {division.title}{" "}
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
+            </PhotoCard>
           ))}
         </div>
       </section>
 
-      <section className="container-x grid items-center gap-16 py-24 md:grid-cols-2">
-        <img
-          src={meeting}
-          alt="Taking notes during a business meeting"
-          width={1280}
-          height={1600}
-          loading="lazy"
-          className="aspect-[4/5] w-full object-cover"
+      <section className="container-x grid items-center gap-8 py-12 md:grid-cols-2 lg:gap-16 lg:py-20">
+        <TradeImage
+          photo={tradePhotos.meeting}
+          className="aspect-[5/4] w-full border-b-2 border-gold object-cover md:aspect-[4/5]"
         />
         <div>
           <p className="eyebrow">Why STANDARDS</p>
@@ -178,7 +186,7 @@ function Index() {
       </section>
 
       <section className="bg-navy text-navy-foreground">
-        <div className="container-x py-24">
+        <div className="container-x py-12 lg:py-20">
           <p className="eyebrow !text-gold">Industries</p>
           <h2 className="mt-4 max-w-2xl text-3xl font-serif font-medium tracking-tight text-navy-foreground md:text-5xl">
             Sectors we focus on
@@ -199,7 +207,9 @@ function Index() {
                     height={640}
                     className="aspect-[3/2] w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
                   />
-                  <span className="block p-5 font-display font-semibold">{name}</span>
+                  <span className="flex min-h-16 items-center justify-between gap-2 px-3 py-3 font-display text-sm font-semibold">
+                    {name} <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-gold" />
+                  </span>
                 </Link>
               </li>
             ))}
@@ -235,27 +245,23 @@ function Index() {
         </div>
       </section>
 
-      <section className="container-x grid gap-4 pb-24 md:grid-cols-3">
+      <section
+        aria-label="Trade coordination examples"
+        className="container-x grid gap-4 pb-12 sm:grid-cols-3 lg:pb-20"
+      >
         {[
-          [ship, "Container ship at sea", "Shipment coordination"],
-          [factory, "Inspector checking a bottling line", "Independent inspection coordination"],
-          [
-            handshake,
-            "Business partners shaking hands over an agreement",
-            "Building lasting partnerships",
-          ],
-        ].map(([src, alt, cap]) => (
-          <figure key={cap} className="group overflow-hidden">
-            <img
-              src={src}
-              alt={alt}
-              loading="lazy"
-              width={1600}
-              height={1008}
-              className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105"
+          { photo: tradePhotos.ship, caption: "Shipment coordination" },
+          { photo: tradePhotos.inspection, caption: "Independent inspection coordination" },
+          { photo: tradePhotos.handshake, caption: "Commercial introductions" },
+        ].map(({ photo, caption }) => (
+          <figure key={caption} className="border border-border bg-card">
+            <TradeImage
+              photo={photo}
+              sizes="(min-width: 1280px) 390px, (min-width: 640px) 31vw, 100vw"
+              className="aspect-[3/2] w-full object-cover"
             />
-            <figcaption className="mt-3 font-display text-sm font-semibold text-navy">
-              {cap}
+            <figcaption className="border-t-2 border-gold px-4 py-3 font-display text-sm font-semibold text-navy">
+              {caption}
             </figcaption>
           </figure>
         ))}

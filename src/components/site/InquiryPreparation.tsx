@@ -209,7 +209,7 @@ export function InquiryPreparation({
       <PageHero eyebrow={setup.division} title={setup.title} intro={setup.description} />
       <section className="container-x grid gap-10 py-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div>
-          <div className="border-l-2 border-primary bg-card p-5 text-sm text-navy">
+          <div className="border border-l-2 border-l-primary bg-section p-5 text-sm text-navy">
             <h2 className="text-lg font-semibold">Prepare your inquiry</h2>
             <p className="mt-2">
               Prepare your draft, then open it in your email app or copy it into WhatsApp. Add
@@ -223,7 +223,12 @@ export function InquiryPreparation({
               </p>
             }
           >
-            <form noValidate onSubmit={prepare} onChange={updateDraft} className="mt-8 space-y-6">
+            <form
+              noValidate
+              onSubmit={prepare}
+              onChange={updateDraft}
+              className="mt-6 space-y-6 border border-border bg-card p-4 sm:p-6"
+            >
               {Object.keys(errors).length > 0 && (
                 <p role="alert" className="text-sm font-semibold text-destructive">
                   Please check the highlighted fields.
@@ -295,10 +300,7 @@ export function InquiryPreparation({
                   );
                 })}
               </div>
-              <button
-                type="submit"
-                className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-navy"
-              >
+              <button type="submit" className="action-link text-sm">
                 Prepare inquiry draft
               </button>
             </form>
@@ -322,7 +324,7 @@ export function InquiryPreparation({
               <div className="mt-4 flex flex-wrap items-center gap-4">
                 <a
                   href={`${emailHref}?subject=${encodeURIComponent(setup.title)}&body=${encodeURIComponent(draft.replace(/\r?\n/g, "\r\n"))}`}
-                  className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-navy"
+                  className="action-link text-sm"
                 >
                   Open draft in email
                 </a>
@@ -340,7 +342,7 @@ export function InquiryPreparation({
             </div>
           )}
         </div>
-        <aside className="space-y-4 border-t-2 border-primary pt-5">
+        <aside className="h-fit space-y-4 border border-t-2 border-t-primary bg-section p-5 lg:sticky lg:top-24">
           <h2 className="font-display text-2xl text-navy">Send your inquiry</h2>
           <p className="text-sm text-muted-foreground">
             You can also contact the team directly without using the checklist.

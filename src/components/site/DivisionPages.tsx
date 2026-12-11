@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { tradePhotos, type TradePhoto } from "@/lib/trade-photos";
 import { PageHero } from "@/components/site/SiteChrome";
 import { exportLeadStages, type Division, type DivisionService } from "@/lib/division-content";
 
@@ -11,13 +12,19 @@ function IntakeLink({
   division,
   intent,
   children,
+  primary = false,
 }: {
   division: Division;
   intent: string;
   children: ReactNode;
+  primary?: boolean;
 }) {
   return (
-    <Link to={division.intakePath} search={{ intent }} className={textLink}>
+    <Link
+      to={division.intakePath}
+      search={{ intent }}
+      className={primary ? "action-link text-sm" : textLink}
+    >
       {children}
       <ArrowRight className="size-4" aria-hidden="true" />
     </Link>
@@ -52,7 +59,12 @@ export function DivisionHub({ division }: { division: Division }) {
         }
         title={division.title}
         intro={division.description}
-      />
+        photo={division.id === "buyer" ? tradePhotos.warehouse : tradePhotos.handshake}
+      >
+        <a href="#division-services" className="action-link mt-6 text-sm">
+          Explore services <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+        </a>
+      </PageHero>
       <section className="container-x grid gap-10 py-12 md:grid-cols-2">
         <div>
           <h2 className="font-serif text-3xl text-navy">Who we work with</h2>
@@ -75,7 +87,7 @@ export function DivisionHub({ division }: { division: Division }) {
           </ul>
         </div>
       </section>
-      <section className="container-x pb-16">
+      <section id="division-services" className="container-x scroll-mt-24 pb-12 sm:pb-16">
         <h2 className="font-serif text-3xl text-navy">Services</h2>
         <ul className="my-6 flex flex-wrap gap-3">
           {division.services.map((service) => (
@@ -178,6 +190,17 @@ export function DivisionHub({ division }: { division: Division }) {
   );
 }
 
+const servicePhotos: Partial<Record<string, TradePhoto>> = {
+  "product-supplier-sourcing": tradePhotos.warehouse,
+  "supplier-verification": tradePhotos.inspection,
+  "procurement-support": tradePhotos.warehouse,
+  "local-representation": tradePhotos.meeting,
+  "export-readiness": tradePhotos.inspection,
+  "export-market-intelligence": tradePhotos.office,
+  "international-buyer-discovery": tradePhotos.handshake,
+  "export-lead-generation": tradePhotos.meeting,
+};
+
 export function DivisionServicePage({
   division,
   service,
@@ -185,6 +208,11 @@ export function DivisionServicePage({
   division: Division;
   service: DivisionService;
 }) {
+  const photo =
+    servicePhotos[service.slug] ??
+    (division.id === "buyer" ? tradePhotos.warehouse : tradePhotos.handshake);
+  const inquiryLabel =
+    division.ctas.find((cta) => cta.intent === service.intent)?.label ?? "Discuss this service";
   return (
     <>
       <nav aria-label="Breadcrumb" className="container-x py-5 text-sm text-muted-foreground">
@@ -205,15 +233,26 @@ export function DivisionServicePage({
         {" / "}
         <span aria-current="page">{service.title}</span>
       </nav>
-      <PageHero eyebrow={division.title} title={service.title} intro={service.description} />
-      <section className="container-x grid gap-10 py-14 md:grid-cols-2">
-        <div>
+      <PageHero
+        eyebrow={division.title}
+        title={service.title}
+        intro={service.description}
+        photo={photo}
+      >
+        <div className="mt-6">
+          <IntakeLink division={division} intent={service.intent} primary>
+            {inquiryLabel}
+          </IntakeLink>
+        </div>
+      </PageHero>
+      <section className="container-x grid gap-5 py-10 md:grid-cols-2 md:py-14">
+        <div className="border border-border bg-card p-5 md:p-6">
           <h2 className="font-serif text-2xl text-navy">Who it’s for</h2>
           <p className="mt-3 text-muted-foreground">{service.audience}</p>
           <h2 className="mt-6 font-serif text-2xl text-navy">When to use this service</h2>
           <p className="mt-3 text-muted-foreground">{service.problem}</p>
         </div>
-        <div>
+        <div className="border border-border bg-card p-5 md:p-6">
           <h2 className="font-serif text-2xl text-navy">What we provide</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
             {service.scope.map((item) => (
@@ -221,7 +260,7 @@ export function DivisionServicePage({
             ))}
           </ul>
         </div>
-        <div>
+        <div className="border border-border bg-card p-5 md:p-6">
           <h2 className="font-serif text-2xl text-navy">How it works</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
             {service.process.map((step) => (
@@ -229,13 +268,12 @@ export function DivisionServicePage({
             ))}
           </ol>
         </div>
-        <div>
+        <div className="border border-border bg-card p-5 md:p-6">
           <h2 className="font-serif text-2xl text-navy">Deliverables and scope</h2>
           <ServiceFacts service={service} />
         </div>
         <IntakeLink division={division} intent={service.intent}>
-          {division.ctas.find((cta) => cta.intent === service.intent)?.label ??
-            "Discuss this service"}
+          {inquiryLabel}
         </IntakeLink>
       </section>
     </>

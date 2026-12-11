@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import tradeImage from "@/assets/about-international-trade.jpg";
+import { tradePhotos } from "@/lib/trade-photos";
 import { PageHero } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/about")({
@@ -53,6 +53,7 @@ function About() {
       <PageHero
         eyebrow="About us"
         title="A commercial partner for sourcing and export development"
+        photo={tradePhotos.office}
         intro="STANDARDS helps international buyers work with Egyptian suppliers and helps Egyptian manufacturers develop international sales opportunities. Each division can be engaged independently."
       />
       <section className="container-x grid gap-10 py-16 md:grid-cols-2">
@@ -85,15 +86,7 @@ function About() {
           </Link>
         </div>
       </section>
-      <img
-        src={tradeImage}
-        alt="AI-created illustration of a modern trade office overlooking a container port"
-        width={1536}
-        height={768}
-        loading="lazy"
-        className="h-[280px] w-full object-cover md:h-[420px]"
-      />
-      <section className="container-x py-24">
+      <section className="container-x py-12 md:py-20">
         <p className="eyebrow">Values</p>
         <h2 className="mt-4 text-3xl font-serif font-medium tracking-tight md:text-5xl">
           What we stand for
@@ -108,7 +101,7 @@ function About() {
         </div>
       </section>
       <section className="border-t border-border bg-card">
-        <div className="container-x grid gap-12 py-24 md:grid-cols-2">
+        <div className="container-x grid gap-8 py-12 md:py-20 md:grid-cols-2">
           <h2 className="text-3xl font-serif font-medium tracking-tight md:text-4xl">
             Roles, approvals and confidentiality
           </h2>

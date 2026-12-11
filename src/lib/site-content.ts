@@ -307,13 +307,13 @@ export const mediaCredits = [
     url: "https://commons.wikimedia.org/wiki/File:00_0883_Container_Ship_MARUS.jpg",
   },
   {
-    item: "Warehouse — How We Work",
+    item: "Warehouse and pallet racks",
     author: "Axisadman",
     license: "CC BY-SA 3.0",
     url: "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg",
   },
   {
-    item: "About — illustrative modern trade office and container port",
+    item: "Illustrated trade office and container port",
     author: "AI-generated for STANDARDS",
     license: "Generated illustration; not a photograph of company premises",
     url: "/about",

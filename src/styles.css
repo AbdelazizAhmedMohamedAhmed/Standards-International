@@ -36,12 +36,14 @@
   --color-gold: var(--gold);
   --color-graphite: var(--graphite);
   --color-ivory: var(--ivory);
+  --color-section: var(--section);
 }
 
 :root {
   --radius: 0.25rem;
   --ivory: oklch(0.975 0.004 85);
   --background: var(--ivory);
+  --section: oklch(0.955 0.01 82);
   --foreground: oklch(0.28 0.015 255);
   --graphite: oklch(0.28 0.015 255);
   --card: oklch(1 0 0);
@@ -114,6 +116,25 @@
   padding-inline: 1.5rem;
   @media (min-width: 768px) {
     padding-inline: 2.5rem;
+  }
+}
+
+@utility action-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 1rem;
+  padding-block: 0.55rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: 700;
+  transition: background-color 180ms ease;
+  &:hover {
+    background: var(--color-navy);
+  }
+  &:focus-visible {
+    outline-color: var(--color-primary);
   }
 }
 

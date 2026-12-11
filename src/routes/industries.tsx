@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { industries, industryDescriptions, industryProducts } from "@/lib/site-content";
 import { industryPhotos } from "@/lib/industry-photos";
 import { sectorKey } from "@/lib/inquiry-preparation";
+import { tradePhotos } from "@/lib/trade-photos";
 import { PageHero } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/industries")({
@@ -41,6 +42,7 @@ function Industries() {
       <PageHero
         eyebrow="Sourcing & export development"
         title="Industries"
+        photo={tradePhotos.warehouse}
         intro="Explore product examples in five focus sectors for sourcing from Egypt and developing exports with Egyptian manufacturers."
       >
         <nav aria-label="Industry sectors" className="mt-6">
@@ -67,7 +69,9 @@ function Industries() {
             id={`sector-${i + 1}`}
             className="grid scroll-mt-24 items-center gap-6 py-10 md:grid-cols-2 md:gap-10"
           >
-            <div className={`overflow-hidden bg-muted ${i % 2 ? "md:order-2" : ""}`}>
+            <div
+              className={`overflow-hidden border-b-2 border-gold bg-muted ${i % 2 ? "md:order-2" : ""}`}
+            >
               <img
                 src={industryPhotos[name]}
                 alt={
@@ -82,14 +86,11 @@ function Industries() {
               />
             </div>
             <div>
-              <span className="font-display text-xs font-bold text-primary">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h2 className="mt-1 text-2xl font-serif font-medium tracking-tight">{name}</h2>
+              <h2 className="text-2xl font-serif font-medium tracking-tight md:text-3xl">{name}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{industryDescriptions[i]}</p>
               <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {industryProducts[i]?.map((p) => (
-                  <li key={p.name} className="border-l-2 border-primary pl-3">
+                  <li key={p.name} className="border-l-2 border-primary bg-card p-3">
                     <h3 className="text-sm font-bold">{p.name}</h3>
                     <p className="mt-1 text-sm leading-5 text-muted-foreground">{p.body}</p>
                   </li>

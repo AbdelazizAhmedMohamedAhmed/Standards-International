@@ -58,8 +58,9 @@ function Faq() {
         intro="Find answers about sourcing from Egypt, developing exports and working with STANDARDS."
       />
       <section className="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
-        <aside className="lg:col-span-3">
+        <aside className="h-fit border border-border bg-section p-5 lg:sticky lg:top-24 lg:col-span-3">
           <nav aria-label="FAQ topics">
+            <p className="mb-4 font-semibold text-navy">Jump to a topic</p>
             <ul className="space-y-3">
               {groups.map((group) => (
                 <li key={group.audience}>
